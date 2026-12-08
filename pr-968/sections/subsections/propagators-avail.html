@@ -5416,26 +5416,28 @@ propagator (summed over all MPI ranks; a collective operation).</p>
 find <span class="math notranslate nohighlight">\(\mathbf E \in H(\textnormal{curl})\)</span>, <span class="math notranslate nohighlight">\(\tilde{\mathbf B} \in H(\textnormal{div})\)</span> and the
 guiding-center distribution <span class="math notranslate nohighlight">\(f(\mathbf X, v_\parallel, \mu)\)</span> (positions fixed in this step) such that</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\lambda^2 \int_{\Omega} \frac{\partial \mathbf E}{\partial t} \cdot \mathbf F \,\textrm d \mathbf x
+\[\begin{split}&amp; \lambda^2 \int_{\Omega} \frac{\partial \mathbf E}{\partial t} \cdot \mathbf F \,\textrm d \mathbf x
 + \chi \int_{\Omega} \frac{n_0}{|B_0|^2} \left( \frac{\partial \mathbf E_\perp}{\partial t} \cdot \mathbf F_\perp
-+ \alpha_\parallel \frac{\partial E_\parallel}{\partial t} F_\parallel \right) \,\textrm d \mathbf x
-&amp;= c_1 \int_{\Omega} \tilde{\mathbf B} \cdot \nabla \times \mathbf F \,\textrm d \mathbf x
++ \alpha_\parallel \frac{\partial E_\parallel}{\partial t} F_\parallel \right) \textrm d \mathbf x
+\\
+&amp; \qquad = c_1 \int_{\Omega} \tilde{\mathbf B} \cdot \nabla \times \mathbf F \,\textrm d \mathbf x
 - c_2 \int_{\Omega} \iint f^\textnormal{vol} \left( v_\parallel \frac{\mathbf B^*}{B^*_\parallel}
 + \frac{\mathbf E \times \mathbf b_0}{B^*_\parallel} \right) \cdot \mathbf F
 \,\textrm d v_\parallel \textrm d \mu \,\textrm d \mathbf x
 \qquad \forall \, \mathbf F \in H(\textnormal{curl})\,,
 \\[2mm]
-\frac{\partial \tilde{\mathbf B}}{\partial t} + \nabla\times\mathbf E &amp;= 0\,,
+&amp; \frac{\partial \tilde{\mathbf B}}{\partial t} + \nabla\times\mathbf E = 0\,,
 \\[2mm]
-\frac{\partial f}{\partial t} + c_3\, \frac{\mathbf B^*}{B^*_\parallel} \cdot \mathbf E\,
-\frac{\partial f}{\partial v_\parallel} &amp;= 0\,,\end{split}\]</div>
+&amp; \frac{\partial f}{\partial t} + c_3\, \frac{\mathbf B^*}{B^*_\parallel} \cdot \mathbf E\,
+\frac{\partial f}{\partial v_\parallel} = 0\,,\end{split}\]</div>
 <p>with <span class="math notranslate nohighlight">\(\mathbf E_\perp = \mathbf E - (\mathbf b_0 \cdot \mathbf E) \mathbf b_0\)</span>,
 <span class="math notranslate nohighlight">\(E_\parallel = \mathbf b_0 \cdot \mathbf E\)</span> (and likewise for <span class="math notranslate nohighlight">\(\mathbf F\)</span>), the phase-space
 density <span class="math notranslate nohighlight">\(f^\textnormal{vol} = B^*_\parallel f\)</span> (the marker weights) and, as in
 <a class="reference internal" href="#struphy.propagators.push_guiding_center_parallel.PushGuidingCenterParallel" title="struphy.propagators.push_guiding_center_parallel.PushGuidingCenterParallel"><code class="xref py py-class docutils literal notranslate"><span class="pre">PushGuidingCenterParallel</span></code></a>,</p>
 <div class="math notranslate nohighlight">
-\[\mathbf B^* = \mathbf B_0 + \tilde{\mathbf B} + \varepsilon v_\parallel \nabla \times \mathbf b_0\,,\qquad
-B^*_\parallel = \mathbf b_0 \cdot \mathbf B^*\,,\]</div>
+\[\begin{split}\mathbf B^* &amp;= \mathbf B_0 + \tilde{\mathbf B} + \varepsilon v_\parallel \nabla \times \mathbf b_0\,,
+\\[2mm]
+B^*_\parallel &amp;= \mathbf b_0 \cdot \mathbf B^*\,,\end{split}\]</div>
 <p>with the total magnetic field in the first term (parallel streaming along the perturbed field lines) and the
 curvature term of the equilibrium.</p>
 <p>The current is the guiding-center current <span class="math notranslate nohighlight">\(\iint f^\textnormal{vol} \dot{\mathbf X}\)</span> without the
@@ -5466,12 +5468,12 @@ polarization isotropic, <span class="math notranslate nohighlight">\(\frac{n_0}{
 positions <span class="math notranslate nohighlight">\(\boldsymbol \eta_p\)</span> (fixed), parallel velocities <span class="math notranslate nohighlight">\(v_{\parallel,p}\)</span> and weights <span class="math notranslate nohighlight">\(w_p\)</span>,
 the semi-discrete system reads</p>
 <div class="math notranslate nohighlight">
-\[\mathbb M_E \dot{\mathbf e} = c_1\, \mathbb C^\top \mathbb M_2 \mathbf b
+\[\begin{split}\mathbb M_E \dot{\mathbf e} &amp;= c_1\, \mathbb C^\top \mathbb M_2 \mathbf b
 - c_2 \left( \mathbf j(\mathbf V) + \mathbb S\, \mathbf e \right) \,,
-\qquad
-\dot{\mathbf b} = - \mathbb C \mathbf e\,,
-\qquad
-\dot v_{\parallel,p} = c_3\, \mathbf a_p \cdot \mathbf \Lambda^1_p \mathbf e\,,\]</div>
+\\[2mm]
+\dot{\mathbf b} &amp;= - \mathbb C \mathbf e\,,
+\\[2mm]
+\dot v_{\parallel,p} &amp;= c_3\, \mathbf a_p \cdot \mathbf \Lambda^1_p \mathbf e\,,\end{split}\]</div>
 <p>with <span class="math notranslate nohighlight">\(\mathbb M_E = \lambda^2\, \mathbb M_1 + \chi\, (\mathbb M_1^\perp + \alpha_\parallel\,
 \mathbb M^1_\parallel)\)</span>, where <span class="math notranslate nohighlight">\(\mathbb M_1^\perp\)</span> =
 <a class="reference internal" href="dev-feec.html#struphy.feec.mass.WeightedMassOperators.M1gyro" title="struphy.feec.mass.WeightedMassOperators.M1gyro"><code class="xref py py-attr docutils literal notranslate"><span class="pre">M1gyro</span></code></a> (weight <span class="math notranslate nohighlight">\(\frac{n_0}{|B_0|^2}(G^{-1} - b_0
@@ -5482,38 +5484,42 @@ directly (one matrix-vector product instead of two). <span class="math notransla
 \hat{\mathbf B}^{*2} / \hat B^{*3}_\parallel (\boldsymbol \eta_p)\)</span>, <span class="math notranslate nohighlight">\(\mathbf \Lambda^1_p\)</span> the basis of
 <span class="math notranslate nohighlight">\(V^1_h\)</span> at <span class="math notranslate nohighlight">\(\boldsymbol \eta_p\)</span>, and</p>
 <div class="math notranslate nohighlight">
-\[\mathbf j(\mathbf V) = \sum_p w_p v_{\parallel,p}\, (\mathbf \Lambda^1_p)^\top \mathbf a_p\,,
-\qquad
-\mathbb A_\parallel = \sum_p w_p\, (\mathbf \Lambda^1_p)^\top \mathbf a_p \mathbf a_p^\top \mathbf \Lambda^1_p\,,
-\qquad
-\mathbf f^\top \mathbb S\, \mathbf e = \sum_p \frac{w_p}{\hat B^{*3}_\parallel(\boldsymbol \eta_p)}\,
+\[\begin{split}\mathbf j(\mathbf V) &amp;= \sum_p w_p v_{\parallel,p}\, (\mathbf \Lambda^1_p)^\top \mathbf a_p\,,
+\\[2mm]
+\mathbf f^\top \mathbb S\, \mathbf e &amp;= \sum_p \frac{w_p}{\hat B^{*3}_\parallel(\boldsymbol \eta_p)}\,
 (\mathbf \Lambda^1_p \mathbf f) \cdot \big( (\mathbf \Lambda^1_p \mathbf e) \times \hat{\mathbf b}^1_0
-(\boldsymbol \eta_p) \big)\,.\]</div>
-<p><span class="math notranslate nohighlight">\(\mathbb A_\parallel\)</span> is symmetric positive semi-definite (the parallel response), <span class="math notranslate nohighlight">\(\mathbb S\)</span> is
-antisymmetric (the <span class="math notranslate nohighlight">\(E \times B\)</span> current does no work). The system conserves the energy</p>
+(\boldsymbol \eta_p) \big)\,.\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbb S\)</span> is antisymmetric (the <span class="math notranslate nohighlight">\(E \times B\)</span> current does no work). The system conserves the energy
+(computed by <a class="reference internal" href="#struphy.propagators.drift_kinetic_maxwell_coupling.DriftKineticMaxwellCoupling.energy" title="struphy.propagators.drift_kinetic_maxwell_coupling.DriftKineticMaxwellCoupling.energy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">energy()</span></code></a>)</p>
 <div class="math notranslate nohighlight">
-\[H = \frac{1}{2}\, \mathbf e^\top \mathbb M_E \mathbf e + \frac{c_1}{2}\, \mathbf b^\top \mathbb M_2 \mathbf b
-+ \frac{c_2}{c_3} \sum_p w_p \left( \frac{v_{\parallel,p}^2}{2} + \mu_p |B_0|(\boldsymbol \eta_p) \right)
-\qquad (:meth:`~struphy.propagators.drift_kinetic_maxwell_coupling.DriftKineticMaxwellCoupling.energy`)\,.\]</div>
+\[\begin{split}H &amp;= \frac{1}{2}\, \mathbf e^\top \mathbb M_E \mathbf e + \frac{c_1}{2}\, \mathbf b^\top \mathbb M_2 \mathbf b
+\\
+&amp; \quad + \frac{c_2}{c_3} \sum_p w_p \left( \frac{v_{\parallel,p}^2}{2} + \mu_p |B_0|(\boldsymbol \eta_p)
+\right)\,.\end{split}\]</div>
 <p><a class="reference internal" href="numerics-time-discrete.html#time-discret"><span class="std std-ref">Time discretization</span></a>: Crank-Nicolson (implicit mid-point), with <span class="math notranslate nohighlight">\(\mathbf a_p\)</span> and <span class="math notranslate nohighlight">\(\mathbb S\)</span>
 evaluated at the beginning of the step, which conserves <span class="math notranslate nohighlight">\(H\)</span> exactly (up to the solver tolerance; for
 constant weights). Eliminating <span class="math notranslate nohighlight">\(\mathbf b^\textnormal{mid}\)</span> and <span class="math notranslate nohighlight">\(\mathbf V^\textnormal{mid}\)</span> gives the
 Schur system for the mid-point field</p>
 <div class="math notranslate nohighlight">
-\[\left( \mathbb M_E + \frac{\Delta t^2}{4} \left( c_1\, \mathbb C^\top \mathbb M_2 \mathbb C
+\[\begin{split}&amp; \left( \mathbb M_E + \frac{\Delta t^2}{4} \left( c_1\, \mathbb C^\top \mathbb M_2 \mathbb C
 + c_2 c_3\, \mathbb A_\parallel \right) + \frac{\Delta t}{2}\, c_2\, \mathbb S \right) \mathbf e^\textnormal{mid}
-= \mathbb M_E \mathbf e^n + \frac{\Delta t}{2} \left( c_1\, \mathbb C^\top \mathbb M_2 \mathbf b^n
-- c_2\, \mathbf j(\mathbf V^n) \right)\,,\]</div>
-<p>accumulated by <code class="xref py py-func docutils literal notranslate"><span class="pre">dk_maxwell()</span></code> (or
-matrix-free) and solved with <code class="docutils literal notranslate"><span class="pre">solver</span></code> and <code class="docutils literal notranslate"><span class="pre">precond</span></code> (non-symmetric with the <span class="math notranslate nohighlight">\(E \times B\)</span> current).
+\\
+&amp; \qquad = \mathbb M_E \mathbf e^n + \frac{\Delta t}{2} \left( c_1\, \mathbb C^\top \mathbb M_2 \mathbf b^n
+- c_2\, \mathbf j(\mathbf V^n) \right)\,,\end{split}\]</div>
+<p>where the parallel response of the markers is the symmetric positive semi-definite matrix</p>
+<div class="math notranslate nohighlight">
+\[\mathbb A_\parallel = \sum_p w_p\, (\mathbf \Lambda^1_p)^\top \mathbf a_p \mathbf a_p^\top \mathbf \Lambda^1_p\,.\]</div>
+<p><span class="math notranslate nohighlight">\(\mathbb A_\parallel\)</span>, <span class="math notranslate nohighlight">\(\mathbb S\)</span> and <span class="math notranslate nohighlight">\(\mathbf j\)</span> are accumulated by
+<code class="xref py py-func docutils literal notranslate"><span class="pre">dk_maxwell()</span></code> (or matrix-free), and the
+Schur system is solved with <code class="docutils literal notranslate"><span class="pre">solver</span></code> and <code class="docutils literal notranslate"><span class="pre">precond</span></code> (non-symmetric with the <span class="math notranslate nohighlight">\(E \times B\)</span> current).
 Then</p>
 <div class="math notranslate nohighlight">
-\[\mathbf b^{n+1} = \mathbf b^n - \Delta t\, \mathbb C \mathbf e^\textnormal{mid}\,,
-\qquad
-v_{\parallel,p}^{n+1} = v_{\parallel,p}^n + \Delta t\, c_3\, \mathbf a_p \cdot \mathbf \Lambda^1_p
+\[\begin{split}\mathbf b^{n+1} &amp;= \mathbf b^n - \Delta t\, \mathbb C \mathbf e^\textnormal{mid}\,,
+\\[2mm]
+v_{\parallel,p}^{n+1} &amp;= v_{\parallel,p}^n + \Delta t\, c_3\, \mathbf a_p \cdot \mathbf \Lambda^1_p
 \mathbf e^\textnormal{mid}\,,
-\qquad
-\mathbf e^{n+1} = 2 \mathbf e^\textnormal{mid} - \mathbf e^n\,,\]</div>
+\\[2mm]
+\mathbf e^{n+1} &amp;= 2 \mathbf e^\textnormal{mid} - \mathbf e^n\,,\end{split}\]</div>
 <p>with the velocity update by
 <code class="xref py py-func docutils literal notranslate"><span class="pre">push_vpar_with_efield()</span></code>.
 This is <code class="docutils literal notranslate"><span class="pre">algo=&quot;implicit&quot;</span></code> (default).</p>
