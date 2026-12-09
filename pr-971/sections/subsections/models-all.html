@@ -2326,7 +2326,7 @@ regularized quasi-neutrality operator, <code class="docutils literal notranslate
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">doc_pde</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/struphy/models/drift_kinetic_electromagnetic_two_species.html#DriftKineticElectromagneticTwoSpecies.doc_pde"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.models.DriftKineticElectromagneticTwoSpecies.doc_pde" title="Link to this definition">#</a></dt>
 <dd><p><strong>PDEs solved by model:</strong></p>
 <p>Drift-kinetic equations for the ions and electrons, <span class="math notranslate nohighlight">\(f_s(\mathbf X, v_\parallel, \mu, t)\)</span>,
-<span class="math notranslate nohighlight">\(s \in \{i, e\}\)</span>:</p>
+<span class="math notranslate nohighlight">\(s \in \{i, e\}\)</span>, in the physical parallel velocity <span class="math notranslate nohighlight">\(v_\parallel\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\frac{\partial f_s}{\partial t} + \left[ v_\parallel \frac{\mathbf B^*_s}{B^*_{\parallel,s}}
 + \frac{\mathbf E^*_s \times \mathbf b_0}{B^*_{\parallel,s}} \right] \cdot \frac{\partial f_s}{\partial \mathbf X}
@@ -2357,7 +2357,79 @@ B^*_{\parallel,s} = \mathbf b_0 \cdot \mathbf B^*_s\,.\]</div>
 regularizes the quasi-neutrality operator, which is degenerate along <span class="math notranslate nohighlight">\(\mathbf b_0\)</span> for
 <span class="math notranslate nohighlight">\(\alpha_\parallel = 0\)</span>. The magnetic perturbation is <span class="math notranslate nohighlight">\(\delta \mathbf B_\perp = \nabla
 A_\parallel \times \mathbf b_0\)</span> (no <span class="math notranslate nohighlight">\(\delta B_\parallel\)</span>).</p>
-<p><strong>Conserved quantities</strong> (static, uniform <span class="math notranslate nohighlight">\(\mathbf B_0\)</span>, periodic boundaries): the energy</p>
+<p><strong>Field-theoretic Lagrangian.</strong> The system follows from <span class="math notranslate nohighlight">\(\delta \int L \,\textrm d t = 0\)</span> with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}L = &amp;\sum_s \frac{m_s}{m_i} \int f_s \left[ \frac{1}{\varepsilon_s} \left( \mathbf A_0
++ (A_\parallel + \varepsilon_s v_\parallel)\, \mathbf b_0 \right) \cdot \dot{\mathbf X}
+- \frac{v_\parallel^2}{2} - \mu |B_0| - \frac{\phi}{\varepsilon_s} \right] \textrm d \Omega_s
+\\
+&amp;+ \frac{1}{2} \int P \frac{n_0}{|\mathbf B_0|^2} \left( |\nabla_\perp \phi|^2
++ \alpha_\parallel |\nabla_\parallel \phi|^2 \right) \textrm d \mathbf x
+- \frac{1}{2 \varepsilon_i^2 \kappa_i^2} \int |\nabla_\perp A_\parallel|^2 \,\textrm d \mathbf x\,,\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\nabla \times \mathbf A_0 = \mathbf B_0\)</span>, <span class="math notranslate nohighlight">\(\textrm d \Omega_s = B^*_{\parallel,s}
+\,\textrm d \mathbf X \textrm d v_\parallel \textrm d \mu\)</span>, and the particle part is evaluated along the
+phase-space trajectories <span class="math notranslate nohighlight">\((\mathbf X, v_\parallel)(t)\)</span>, which conserve <span class="math notranslate nohighlight">\(f_s \,\textrm d
+\Omega_s\)</span>. The factors <span class="math notranslate nohighlight">\(\frac{m_s}{m_i \varepsilon_s} = \frac{Z_s}{Z_i \varepsilon_i}\)</span> are the charges.
+The variations with respect to the trajectories give the guiding-center equations of motion above (with
+<span class="math notranslate nohighlight">\(\nabla \times (A_\parallel \mathbf b_0) \approx \nabla A_\parallel \times \mathbf b_0\)</span> in
+<span class="math notranslate nohighlight">\(\mathbf B^*_s\)</span>), with respect to <span class="math notranslate nohighlight">\(\phi\)</span> the quasi-neutrality equation and with respect to
+<span class="math notranslate nohighlight">\(A_\parallel\)</span> the parallel Ampère law. The polarization term is linearized (long wavelengths,
+equilibrium density).</p>
+<p><strong>Mixed variables (the equations solved).</strong> The parallel vector potential is split into a symplectic and a
+Hamiltonian part, <span class="math notranslate nohighlight">\(A_\parallel = A^s_\parallel + A^h_\parallel\)</span>, and the parallel velocity is replaced by
+the mixed variable</p>
+<div class="math notranslate nohighlight">
+\[p_\parallel = v_\parallel + \frac{A^h_\parallel}{\varepsilon_s}\,.\]</div>
+<p>In the Lagrangian, <span class="math notranslate nohighlight">\((A_\parallel + \varepsilon_s v_\parallel)\, \mathbf b_0 = (A^s_\parallel +
+\varepsilon_s p_\parallel)\, \mathbf b_0\)</span> (only <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> in the symplectic part) and
+<span class="math notranslate nohighlight">\(\frac{v_\parallel^2}{2} = \frac{p_\parallel^2}{2} - \frac{p_\parallel A^h_\parallel}{\varepsilon_s}
++ \frac{(A^h_\parallel)^2}{2 \varepsilon_s^2}\)</span>, where the last term is taken with the equilibrium density,
+like the polarization term: <span class="math notranslate nohighlight">\(\sum_s \frac{m_s}{m_i} \int n_{0,s} \frac{(A^h_\parallel)^2}{2
+\varepsilon_s^2} \textrm d \mathbf x\)</span>. The model solves the drift-kinetic equations for
+<span class="math notranslate nohighlight">\(f_s(\mathbf X, p_\parallel, \mu, t)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial f_s}{\partial t} + \left[ \left( p_\parallel - \frac{A^h_\parallel}{\varepsilon_s} \right)
+\frac{\mathbf B^*_s}{B^*_{\parallel,s}} + \frac{\mathbf E^*_s \times \mathbf b_0}{B^*_{\parallel,s}}
+\right] \cdot \frac{\partial f_s}{\partial \mathbf X}
++ \frac{1}{\varepsilon_s} \frac{\mathbf B^*_s \cdot \mathbf E^*_s}{B^*_{\parallel,s}}
+\frac{\partial f_s}{\partial p_\parallel} = 0\,,\]</div>
+<p>with</p>
+<div class="math notranslate nohighlight">
+\[\mathbf E^*_s = -\nabla \phi - \frac{\partial A^s_\parallel}{\partial t} \mathbf b_0
+- \varepsilon_s \mu \nabla |B_0| + p_\parallel \nabla A^h_\parallel\,,\qquad
+\mathbf B^*_s = \mathbf B_0 + \nabla A^s_\parallel \times \mathbf b_0
++ \varepsilon_s p_\parallel \nabla \times \mathbf b_0\,,\]</div>
+<p>the ideal Ohm’s law for the symplectic part,</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial A^s_\parallel}{\partial t} = -\mathbf b_0 \cdot \nabla \phi\,,\]</div>
+<p>the quasi-neutrality equation above (integrated over <span class="math notranslate nohighlight">\(p_\parallel\)</span>), and the parallel Ampère law with
+the skin term for the Hamiltonian part,</p>
+<div class="math notranslate nohighlight">
+\[-\nabla \cdot \nabla_\perp \left( A^s_\parallel + A^h_\parallel \right)
++ \varepsilon_i \kappa_i^2 \sum_s \frac{Z_s}{Z_i} \frac{n_{0,s}}{\varepsilon_s} A^h_\parallel
+= \varepsilon_i \kappa_i^2 \sum_s \frac{Z_s}{Z_i} \iint p_\parallel f_s B^*_{\parallel,s}
+\,\textrm d p_\parallel \textrm d \mu\,,\]</div>
+<p>with the equilibrium densities <span class="math notranslate nohighlight">\(n_{0,i} = n_0\)</span> and <span class="math notranslate nohighlight">\(n_{0,e} = Z_i n_0 / |Z_e|\)</span>. The current in
+<span class="math notranslate nohighlight">\(p_\parallel\)</span> exceeds the one in <span class="math notranslate nohighlight">\(v_\parallel\)</span> by <span class="math notranslate nohighlight">\(n_s A^h_\parallel / \varepsilon_s\)</span>; the
+skin term cancels this excess up to <span class="math notranslate nohighlight">\((n_s - n_{0,s}) A^h_\parallel / \varepsilon_s\)</span>, which gives back
+the Ampère law in <span class="math notranslate nohighlight">\(v_\parallel\)</span>. Up to terms quadratic in <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> and terms of order
+<span class="math notranslate nohighlight">\(A^h_\parallel \nabla \times \mathbf b_0\)</span> (of the size of the neglected <span class="math notranslate nohighlight">\(A_\parallel \nabla
+\times \mathbf b_0\)</span> in <span class="math notranslate nohighlight">\(\mathbf B^*_s\)</span>), the mixed system is the one in the physical variables, for any
+split of <span class="math notranslate nohighlight">\(A_\parallel\)</span>: <span class="math notranslate nohighlight">\(A^h_\parallel = 0\)</span> is the <span class="math notranslate nohighlight">\(v_\parallel\)</span> (symplectic) formulation
+and <span class="math notranslate nohighlight">\(A^s_\parallel = 0\)</span> the <span class="math notranslate nohighlight">\(p_\parallel\)</span> (Hamiltonian) formulation, whose skin term and current
+nearly cancel (cancellation problem). The ideal Ohm’s law fixes the split; it is imposed and does not follow
+from <span class="math notranslate nohighlight">\(L\)</span>. With it, the parallel force of <span class="math notranslate nohighlight">\(\phi\)</span> and the inductive force of <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> cancel in
+<span class="math notranslate nohighlight">\(\mathbf b_0 \cdot \mathbf E^*_s\)</span>, <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> carries the part of <span class="math notranslate nohighlight">\(A_\parallel\)</span>
+without parallel electric field, and <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> stays small.</p>
+<p><strong>Pullback.</strong> The split of <span class="math notranslate nohighlight">\(A_\parallel\)</span> can be changed at any time at fixed <span class="math notranslate nohighlight">\(v_\parallel\)</span>
+(fixed distribution functions):</p>
+<div class="math notranslate nohighlight">
+\[p_\parallel \leftarrow p_\parallel - \frac{A^h_\parallel}{\varepsilon_s}\,,\qquad
+A^s_\parallel \leftarrow A^s_\parallel + A^h_\parallel\,,\qquad A^h_\parallel \leftarrow 0\,.\]</div>
+<p>The model applies it after every time step: then <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> is the total <span class="math notranslate nohighlight">\(A_\parallel\)</span> and
+<span class="math notranslate nohighlight">\(p_\parallel = v_\parallel\)</span> (up to the small <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> of the next Ampère solve).</p>
+<p><strong>Conserved quantities</strong> (static, uniform <span class="math notranslate nohighlight">\(\mathbf B_0\)</span>, periodic boundaries): the energy, in the
+physical variables (<span class="math notranslate nohighlight">\(v_\parallel = p_\parallel\)</span> after the pullback),</p>
 <div class="math notranslate nohighlight">
 \[\sum_s \frac{m_s}{m_i} \iiint f_s B^*_{\parallel,s} \left( \frac{v_\parallel^2}{2} + \mu |B_0| \right)
 \textrm d v_\parallel \textrm d \mu \,\textrm d \mathbf x
@@ -2401,7 +2473,7 @@ velocities are the physical ones, up to the rest of <span class="math notranslat
 <dl class="py method">
 <dt class="sig sig-object py" id="struphy.models.DriftKineticElectromagneticTwoSpecies.doc_discretization">
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">doc_discretization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/struphy/models/drift_kinetic_electromagnetic_two_species.html#DriftKineticElectromagneticTwoSpecies.doc_discretization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.models.DriftKineticElectromagneticTwoSpecies.doc_discretization" title="Link to this definition">#</a></dt>
-<dd><p>Mixed variables <span class="math notranslate nohighlight">\(u_\parallel = v_\parallel + A^h_\parallel/\varepsilon_s\)</span> with
+<dd><p>Mixed variables <span class="math notranslate nohighlight">\(p_\parallel = v_\parallel + A^h_\parallel/\varepsilon_s\)</span> with
 <span class="math notranslate nohighlight">\(A_\parallel = A^s_\parallel + A^h_\parallel\)</span>. With <code class="docutils literal notranslate"><span class="pre">time_stepping=&quot;rk4&quot;</span></code> (default) a single
 propagator integrates the markers of both species and <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> with an explicit Runge-Kutta
 method, the potentials solved at every stage, and applies the pullback after each step. With
@@ -2413,8 +2485,19 @@ Ohm’s law for <span class="math notranslate nohighlight">\(A^s_\parallel\)</sp
 pullback, so that the pushers see <span class="math notranslate nohighlight">\(A^h_\parallel = 0\)</span>. Markers move before the potentials are updated
 and the parallel velocities after (symplectic Euler for the Alfvén oscillation). The split scheme needs
 <code class="docutils literal notranslate"><span class="pre">alpha_par</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">time_stepping=&quot;rk4&quot;</span></code> (default):</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">pullback</span></code>: <a class="reference internal" href="propagators-avail.html#struphy.propagators.drift_kinetic_pullback_rk4.DriftKineticPullbackRK4" title="struphy.propagators.drift_kinetic_pullback_rk4.DriftKineticPullbackRK4"><code class="xref py py-class docutils literal notranslate"><span class="pre">DriftKineticPullbackRK4</span></code></a></p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">time_stepping=&quot;split&quot;</span></code>:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">push_bxe</span></code>: <a class="reference internal" href="propagators-avail.html#struphy.propagators.push_guiding_center_bx_estar.PushGuidingCenterBxEstar" title="struphy.propagators.push_guiding_center_bx_estar.PushGuidingCenterBxEstar"><code class="xref py py-class docutils literal notranslate"><span class="pre">PushGuidingCenterBxEstar</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">push_bxe_e</span></code>: <a class="reference internal" href="propagators-avail.html#struphy.propagators.push_guiding_center_bx_estar.PushGuidingCenterBxEstar" title="struphy.propagators.push_guiding_center_bx_estar.PushGuidingCenterBxEstar"><code class="xref py py-class docutils literal notranslate"><span class="pre">PushGuidingCenterBxEstar</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">push_parallel</span></code>: <a class="reference internal" href="propagators-avail.html#struphy.propagators.push_guiding_center_parallel.PushGuidingCenterParallel" title="struphy.propagators.push_guiding_center_parallel.PushGuidingCenterParallel"><code class="xref py py-class docutils literal notranslate"><span class="pre">PushGuidingCenterParallel</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">push_parallel_e</span></code>: <a class="reference internal" href="propagators-avail.html#struphy.propagators.push_guiding_center_parallel.PushGuidingCenterParallel" title="struphy.propagators.push_guiding_center_parallel.PushGuidingCenterParallel"><code class="xref py py-class docutils literal notranslate"><span class="pre">PushGuidingCenterParallel</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gc_poisson</span></code>: <a class="reference internal" href="propagators-avail.html#struphy.propagators.gyrokinetic_poisson_solve.GyrokineticPoissonSolve" title="struphy.propagators.gyrokinetic_poisson_solve.GyrokineticPoissonSolve"><code class="xref py py-class docutils literal notranslate"><span class="pre">GyrokineticPoissonSolve</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ohm</span></code>: <a class="reference internal" href="propagators-avail.html#struphy.propagators.ideal_ohm_apar.IdealOhmApar" title="struphy.propagators.ideal_ohm_apar.IdealOhmApar"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdealOhmApar</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ampere</span></code>: <a class="reference internal" href="propagators-avail.html#struphy.propagators.parallel_ampere_pullback.ParallelAmperePullback" title="struphy.propagators.parallel_ampere_pullback.ParallelAmperePullback"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParallelAmperePullback</span></code></a></p></li>
 </ol>
 </dd></dl>
 
@@ -2430,7 +2513,7 @@ mixed-variable formulation with pullback (Mishchenko et al. 2014, Kleiber et al.
 <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> evolves by the ideal Ohm’s law <span class="math notranslate nohighlight">\(\partial_t A^s_\parallel = -\mathbf b_0 \cdot
 \nabla \phi\)</span>, the Hamiltonian part <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> solves an Ampère law with the skin term and is
 moved into <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> after each step, which mitigates the cancellation problem of the
-<span class="math notranslate nohighlight">\(p_\parallel\)</span> formulation. It is the reference for the field formulations
+Hamiltonian formulation (<span class="math notranslate nohighlight">\(A^s_\parallel = 0\)</span>). It is the reference for the field formulations
 <a class="reference internal" href="#struphy.models.DriftKineticMaxwellTwoSpecies" title="struphy.models.DriftKineticMaxwellTwoSpecies"><code class="xref py py-class docutils literal notranslate"><span class="pre">DriftKineticMaxwellTwoSpecies</span></code></a> (constrained or regularized). The time step of both
 explicit schemes is limited by the <span class="math notranslate nohighlight">\(\omega_H\)</span> mode and the electron transit.</p>
 </dd></dl>

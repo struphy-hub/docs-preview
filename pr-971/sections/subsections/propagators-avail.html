@@ -5726,15 +5726,15 @@ operation).</p>
 <span class="math notranslate nohighlight">\(A_\parallel\)</span> (quasi-neutrality and parallel Ampère law), in the mixed-variable formulation with pullback
 (<span class="math notranslate nohighlight">\(A_\parallel = A^s_\parallel + A^h_\parallel\)</span>), integrated with an explicit Runge-Kutta method.</p>
 <p><a class="reference internal" href="numerics-time-discrete.html#time-discret"><span class="std std-ref">Time discretization</span></a>: explicit Runge-Kutta (default RK4); the potentials are solved at every stage.</p>
-<p><strong>Continuous problem.</strong> Find <span class="math notranslate nohighlight">\(f_s(\mathbf X, u_\parallel, \mu, t)\)</span> (<span class="math notranslate nohighlight">\(s \in \{i, e\}\)</span>),
+<p><strong>Continuous problem.</strong> Find <span class="math notranslate nohighlight">\(f_s(\mathbf X, p_\parallel, \mu, t)\)</span> (<span class="math notranslate nohighlight">\(s \in \{i, e\}\)</span>),
 <span class="math notranslate nohighlight">\(\phi, A^s_\parallel, A^h_\parallel \in H^1\)</span> such that the markers move along</p>
 <div class="math notranslate nohighlight">
-\[\dot{\mathbf X} = \frac{1}{B^*_\parallel} \left[ \left( u_\parallel - \frac{A^h_\parallel}{\varepsilon_s}
+\[\dot{\mathbf X} = \frac{1}{B^*_\parallel} \left[ \left( p_\parallel - \frac{A^h_\parallel}{\varepsilon_s}
 \right) \mathbf B^*_s + \mathbf E^*_s \times \mathbf b_0 \right]\,,\qquad
-\dot u_\parallel = \frac{1}{\varepsilon_s} \left[ \frac{\mathbf B^*_s \cdot \mathbf E^*_s}{B^*_\parallel}
+\dot p_\parallel = \frac{1}{\varepsilon_s} \left[ \frac{\mathbf B^*_s \cdot \mathbf E^*_s}{B^*_\parallel}
 - \partial_t A^s_\parallel \right]\,,\]</div>
-<p>with <span class="math notranslate nohighlight">\(\mathbf E^*_s = -\nabla \phi - \varepsilon_s \mu \nabla |B_0| + u_\parallel \nabla A^h_\parallel\)</span>,
-<span class="math notranslate nohighlight">\(\mathbf B^*_s = \mathbf B_0 + \varepsilon_s u_\parallel \nabla \times \mathbf b_0
+<p>with <span class="math notranslate nohighlight">\(\mathbf E^*_s = -\nabla \phi - \varepsilon_s \mu \nabla |B_0| + p_\parallel \nabla A^h_\parallel\)</span>,
+<span class="math notranslate nohighlight">\(\mathbf B^*_s = \mathbf B_0 + \varepsilon_s p_\parallel \nabla \times \mathbf b_0
 + \nabla A^s_\parallel \times \mathbf b_0\)</span>, <span class="math notranslate nohighlight">\(B^*_\parallel = \mathbf b_0 \cdot \mathbf B^*_s\)</span>, the
 symplectic part evolves by the ideal Ohm’s law</p>
 <div class="math notranslate nohighlight">
@@ -5746,27 +5746,27 @@ symplectic part evolves by the ideal Ohm’s law</p>
 &amp;= \frac{1}{\varepsilon_i} \sum_s c_{\rho,s} \int \psi\, n_s \,\textrm d \mathbf x\,,
 \\
 \int \nabla_\perp \psi \cdot \nabla_\perp A^h_\parallel + K n_0\, \psi A^h_\parallel \,\textrm d \mathbf x
-&amp;= \sigma \sum_s c_{j,s} \int \psi\, j_s(u_\parallel) \,\textrm d \mathbf x
+&amp;= \sigma \sum_s c_{j,s} \int \psi\, j_s(p_\parallel) \,\textrm d \mathbf x
 - \int \nabla_\perp \psi \cdot \nabla_\perp A^s_\parallel \,\textrm d \mathbf x\,,\end{split}\]</div>
-<p>with the gyrocenter densities <span class="math notranslate nohighlight">\(n_s = \iint f_s B^*_\parallel \textrm d u_\parallel \textrm d \mu\)</span> and
-currents <span class="math notranslate nohighlight">\(j_s(u_\parallel) = \iint u_\parallel f_s B^*_\parallel \textrm d u_\parallel \textrm d \mu\)</span>
+<p>with the gyrocenter densities <span class="math notranslate nohighlight">\(n_s = \iint f_s B^*_\parallel \textrm d p_\parallel \textrm d \mu\)</span> and
+currents <span class="math notranslate nohighlight">\(j_s(p_\parallel) = \iint p_\parallel f_s B^*_\parallel \textrm d p_\parallel \textrm d \mu\)</span>
 (for the control variate, of <span class="math notranslate nohighlight">\(f_s - f_{0,s}\)</span>; full-f densities get the neutralizing background
 <span class="math notranslate nohighlight">\(-n_0\)</span>), the coefficients <code class="docutils literal notranslate"><span class="pre">rho_coeffs</span></code> <span class="math notranslate nohighlight">\(c_{\rho,s}\)</span> (polarization factor <span class="math notranslate nohighlight">\(P\)</span> included),
 <code class="docutils literal notranslate"><span class="pre">j_coeffs</span></code> <span class="math notranslate nohighlight">\(c_{j,s}\)</span>, the skin coefficient <code class="docutils literal notranslate"><span class="pre">skin</span></code> <span class="math notranslate nohighlight">\(K\)</span> and the current coefficient <code class="docutils literal notranslate"><span class="pre">sigma</span></code>
 <span class="math notranslate nohighlight">\(\sigma\)</span> (from the model). The physical parallel velocity is
-<span class="math notranslate nohighlight">\(v_\parallel = u_\parallel - A^h_\parallel/\varepsilon_s\)</span>. After each time step the pullback
+<span class="math notranslate nohighlight">\(v_\parallel = p_\parallel - A^h_\parallel/\varepsilon_s\)</span>. After each time step the pullback
 <span class="math notranslate nohighlight">\(A^s_\parallel \leftarrow A^s_\parallel + A^h_\parallel\)</span>,
-<span class="math notranslate nohighlight">\(u_\parallel \leftarrow u_\parallel - A^h_\parallel/\varepsilon_s\)</span> (at fixed <span class="math notranslate nohighlight">\(v_\parallel\)</span>, hence
+<span class="math notranslate nohighlight">\(p_\parallel \leftarrow p_\parallel - A^h_\parallel/\varepsilon_s\)</span> (at fixed <span class="math notranslate nohighlight">\(v_\parallel\)</span>, hence
 fixed <span class="math notranslate nohighlight">\(f_s\)</span>) resets <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> to (nearly) zero, which keeps the skin term
 <span class="math notranslate nohighlight">\(K n_0 A^h_\parallel\)</span> and the marker current, which nearly cancel, small (cancellation problem).</p>
 <p><strong>Semi-discrete problem.</strong> <span class="math notranslate nohighlight">\(\boldsymbol \phi, \mathbf a^s, \mathbf a^h \in \mathbb R^{N_0}\)</span> are the
-coefficients in <span class="math notranslate nohighlight">\(V^0_h\)</span>, the markers <span class="math notranslate nohighlight">\((\boldsymbol \eta_p, u_{\parallel,p}, \mu_p, w_p)\)</span>:</p>
+coefficients in <span class="math notranslate nohighlight">\(V^0_h\)</span>, the markers <span class="math notranslate nohighlight">\((\boldsymbol \eta_p, p_{\parallel,p}, \mu_p, w_p)\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\mathbb G^\top \left( \mathbb M^1_\textnormal{gyro} + \alpha_\parallel \mathbb M^1_{\parallel} \right)
 \mathbb G\, \boldsymbol \phi &amp;= \frac{1}{\varepsilon_i} \sum_s c_{\rho,s} \sum_p w_p \Lambda^0(\boldsymbol \eta_p)\,,
 \\
 \left( \mathbb G^\top \mathbb M^1_\perp \mathbb G + K \mathbb M^0_{n_0} \right) (\mathbf a^s + \mathbf a^h)
-&amp;= K \mathbb M^0_{n_0} \mathbf a^s + \sigma \sum_s c_{j,s} \sum_p w_p u_{\parallel,p}
+&amp;= K \mathbb M^0_{n_0} \mathbf a^s + \sigma \sum_s c_{j,s} \sum_p w_p p_{\parallel,p}
 \Lambda^0(\boldsymbol \eta_p)\,,
 \\
 \mathbb M^0 \dot{\mathbf a}^s &amp;= - \mathbb M^{01}_{\mathbf b_0} \mathbb G \boldsymbol \phi\,,\end{split}\]</div>
@@ -5795,7 +5795,7 @@ with the explicit Runge-Kutta method of <code class="docutils literal notranslat
 sub-diagonal). Before each stage, <span class="math notranslate nohighlight">\(\boldsymbol \phi\)</span> and <span class="math notranslate nohighlight">\(\mathbf a^h\)</span> are solved from the markers
 and <span class="math notranslate nohighlight">\(\mathbf a^s\)</span> of that stage, and <span class="math notranslate nohighlight">\(\dot{\mathbf a}^s\)</span> is computed (a mass-matrix solve). After the
 last stage, <span class="math notranslate nohighlight">\(\mathbf a^h\)</span> is solved once more and the pullback is applied:
-<span class="math notranslate nohighlight">\(\mathbf a^s \leftarrow \mathbf a^s + \mathbf a^h\)</span>, <span class="math notranslate nohighlight">\(u_{\parallel,p} \leftarrow u_{\parallel,p} -
+<span class="math notranslate nohighlight">\(\mathbf a^s \leftarrow \mathbf a^s + \mathbf a^h\)</span>, <span class="math notranslate nohighlight">\(p_{\parallel,p} \leftarrow p_{\parallel,p} -
 A^h_\parallel(\boldsymbol \eta_p) / \varepsilon_s\)</span>
 (<code class="xref py py-class docutils literal notranslate"><span class="pre">MarkerParallelShift</span></code>). The variable <code class="docutils literal notranslate"><span class="pre">a_par</span></code> holds <span class="math notranslate nohighlight">\(\mathbf a^s\)</span> (after
 the pullback, the total <span class="math notranslate nohighlight">\(A_\parallel\)</span> up to the small rest <span class="math notranslate nohighlight">\(\mathbf a^h\)</span> of the next solve), and
@@ -5809,7 +5809,7 @@ scheme is explicit: the time step is limited by the fastest mode, the <span clas
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>rho</strong> (<em>list</em><em> of </em><a class="reference internal" href="dev-pic.html#struphy.pic.accumulation.particles_to_grid.ParticlesToGrid" title="struphy.pic.accumulation.particles_to_grid.ParticlesToGrid"><em>ParticlesToGrid</em></a><em>, </em><em>optional</em>) – Guiding-center density deposits of the ions and the electrons (quasi-neutrality).</p></li>
 <li><p><strong>rho_coeffs</strong> (<em>list</em><em> of </em><em>float</em><em>, </em><em>optional</em>) – Coefficients <span class="math notranslate nohighlight">\(c_{\rho,s}\)</span> of the densities.</p></li>
-<li><p><strong>j_par</strong> (<em>list</em><em> of </em><a class="reference internal" href="dev-pic.html#struphy.pic.accumulation.particles_to_grid.ParticlesToGrid" title="struphy.pic.accumulation.particles_to_grid.ParticlesToGrid"><em>ParticlesToGrid</em></a><em>, </em><em>optional</em>) – Parallel current deposits (<span class="math notranslate nohighlight">\(w_p u_{\parallel,p}\)</span>) of the ions and the electrons.</p></li>
+<li><p><strong>j_par</strong> (<em>list</em><em> of </em><a class="reference internal" href="dev-pic.html#struphy.pic.accumulation.particles_to_grid.ParticlesToGrid" title="struphy.pic.accumulation.particles_to_grid.ParticlesToGrid"><em>ParticlesToGrid</em></a><em>, </em><em>optional</em>) – Parallel current deposits (<span class="math notranslate nohighlight">\(w_p p_{\parallel,p}\)</span>) of the ions and the electrons.</p></li>
 <li><p><strong>j_coeffs</strong> (<em>list</em><em> of </em><em>float</em><em>, </em><em>optional</em>) – Coefficients <span class="math notranslate nohighlight">\(c_{j,s}\)</span> of the currents.</p></li>
 <li><p><strong>epsilon</strong> (<em>float</em>) – Normalized cyclotron period of the ions (quasi-neutrality).</p></li>
 <li><p><strong>Z</strong> (<em>int</em>) – Charge number of the ions.</p></li>
@@ -5859,7 +5859,7 @@ perturbation (pcg with the mass-matrix preconditioner); <code class="docutils li
 <dt class="sig sig-object py" id="struphy.propagators.drift_kinetic_pullback_rk4.DriftKineticPullbackRK4.pullback">
 <span class="sig-name descname"><span class="pre">pullback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/struphy/propagators/drift_kinetic_pullback_rk4.html#DriftKineticPullbackRK4.pullback"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.propagators.drift_kinetic_pullback_rk4.DriftKineticPullbackRK4.pullback" title="Link to this definition">#</a></dt>
 <dd><p>Pullback with the <span class="math notranslate nohighlight">\(\mathbf a^h\)</span> of the last <a class="reference internal" href="#struphy.propagators.drift_kinetic_pullback_rk4.DriftKineticPullbackRK4.solve_potentials" title="struphy.propagators.drift_kinetic_pullback_rk4.DriftKineticPullbackRK4.solve_potentials"><code class="xref py py-meth docutils literal notranslate"><span class="pre">solve_potentials()</span></code></a>:
-<span class="math notranslate nohighlight">\(\mathbf a^s \leftarrow \mathbf a^s + \mathbf a^h\)</span>, <span class="math notranslate nohighlight">\(u_{\parallel,p} \leftarrow u_{\parallel,p}
+<span class="math notranslate nohighlight">\(\mathbf a^s \leftarrow \mathbf a^s + \mathbf a^h\)</span>, <span class="math notranslate nohighlight">\(p_{\parallel,p} \leftarrow p_{\parallel,p}
 - A^h_\parallel(\boldsymbol \eta_p) / \varepsilon_s\)</span>, and the control-variate weights at the new
 coordinates; then the magnetic perturbation <code class="docutils literal notranslate"><span class="pre">b_field</span></code> from <span class="math notranslate nohighlight">\(\mathbf a^s\)</span>.</p>
 </dd></dl>
@@ -5904,12 +5904,12 @@ field <span class="math notranslate nohighlight">\(\mathbf E_\perp = -\nabla_\pe
 \[\frac{\partial A^s_\parallel}{\partial t} = - \mathbf b_0 \cdot \nabla \phi\,,\]</div>
 <p>and set <span class="math notranslate nohighlight">\(\mathbf E_\perp = -\nabla_\perp \phi = -(\mathbb I - \mathbf b_0 \mathbf b_0^\top) \nabla \phi
 \in H(\textnormal{curl})\)</span> and <span class="math notranslate nohighlight">\(\delta \mathbf B = \nabla A^s_\parallel \times \mathbf b_0 \in
-H(\textnormal{div})\)</span> (L2 projections). In the mixed variables <span class="math notranslate nohighlight">\(u_\parallel = v_\parallel +
+H(\textnormal{div})\)</span> (L2 projections). In the mixed variables <span class="math notranslate nohighlight">\(p_\parallel = v_\parallel +
 A^h_\parallel/\varepsilon_s\)</span>, the parallel force of the potential and the inductive force of <span class="math notranslate nohighlight">\(A^s_\parallel\)</span>
 cancel, <span class="math notranslate nohighlight">\(\frac{1}{\varepsilon_s} (-\mathbf b_0 \cdot \nabla \phi - \partial_t A^s_\parallel) = 0\)</span>: the
 guiding-center pushers get the electric field <span class="math notranslate nohighlight">\(\mathbf E_\perp\)</span> only (in the E x B drift and in
 <span class="math notranslate nohighlight">\(\mathbf B^* \cdot \mathbf E^*\)</span> with <span class="math notranslate nohighlight">\(\mathbf B^* = \mathbf B_0 + \delta \mathbf B + \varepsilon_s
-u_\parallel \nabla \times \mathbf b_0\)</span>), and the parallel electric field is applied by the pullback of
+p_\parallel \nabla \times \mathbf b_0\)</span>), and the parallel electric field is applied by the pullback of
 <a class="reference internal" href="#struphy.propagators.parallel_ampere_pullback.ParallelAmperePullback" title="struphy.propagators.parallel_ampere_pullback.ParallelAmperePullback"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParallelAmperePullback</span></code></a>.</p>
 <p><strong>Semi-discrete problem.</strong> With the coefficients <span class="math notranslate nohighlight">\(\mathbf a^s, \boldsymbol \phi \in \mathbb R^{N_0}\)</span>,
 <span class="math notranslate nohighlight">\(\mathbf e \in \mathbb R^{N_1}\)</span>, <span class="math notranslate nohighlight">\(\mathbf b \in \mathbb R^{N_2}\)</span>,</p>
@@ -5929,7 +5929,7 @@ the mass-matrix preconditioner).</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">residual_kick=True</span></code> (default), the markers of the species <code class="docutils literal notranslate"><span class="pre">ions</span></code> and <code class="docutils literal notranslate"><span class="pre">electrons</span></code> are kicked by the
 projection residual of the parallel electric field,</p>
 <div class="math notranslate nohighlight">
-\[u_{\parallel,p} \leftarrow u_{\parallel,p} - \frac{\Delta t}{\varepsilon_s} \left[ \mathbf b_0 \cdot
+\[p_{\parallel,p} \leftarrow p_{\parallel,p} - \frac{\Delta t}{\varepsilon_s} \left[ \mathbf b_0 \cdot
 \nabla \phi_h - \Pi^0 (\mathbf b_0 \cdot \nabla \phi_h) \right](\boldsymbol \eta_p)\,,\]</div>
 <p>with <span class="math notranslate nohighlight">\(\Pi^0\)</span> the L2 projection above (<code class="xref py py-class docutils literal notranslate"><span class="pre">MarkerParallelShift</span></code>). Together
 with the pullback of <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> the markers then feel the pointwise parallel force
@@ -5986,39 +5986,39 @@ electric field, such that together with the pullback they feel the pointwise <sp
 mixed-variable formulation of two guiding-center species, followed by the pullback
 <span class="math notranslate nohighlight">\(A^s_\parallel \leftarrow A^s_\parallel + A^h_\parallel\)</span>, <span class="math notranslate nohighlight">\(A^h_\parallel \leftarrow 0\)</span>.</p>
 <p><strong>Continuous problem.</strong> With <span class="math notranslate nohighlight">\(A_\parallel = A^s_\parallel + A^h_\parallel\)</span> and the mixed variables
-<span class="math notranslate nohighlight">\(u_\parallel = v_\parallel + A^h_\parallel/\varepsilon_s\)</span>, find <span class="math notranslate nohighlight">\(A^h_\parallel \in H^1\)</span> such that,
+<span class="math notranslate nohighlight">\(p_\parallel = v_\parallel + A^h_\parallel/\varepsilon_s\)</span>, find <span class="math notranslate nohighlight">\(A^h_\parallel \in H^1\)</span> such that,
 for all <span class="math notranslate nohighlight">\(\psi \in H^1\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[\int \nabla_\perp \psi \cdot \nabla_\perp A^h_\parallel + K n_0\, \psi A^h_\parallel \,\textrm d \mathbf x
-= \sigma \sum_s c_s \int \psi\, j_s(u_\parallel) \,\textrm d \mathbf x
+= \sigma \sum_s c_s \int \psi\, j_s(p_\parallel) \,\textrm d \mathbf x
 - \int \nabla_\perp \psi \cdot \nabla_\perp A^s_\parallel \,\textrm d \mathbf x\,,\]</div>
-<p>with the currents <span class="math notranslate nohighlight">\(j_s(u_\parallel) = \iint u_\parallel f_s B^*_\parallel \textrm d u_\parallel
+<p>with the currents <span class="math notranslate nohighlight">\(j_s(p_\parallel) = \iint p_\parallel f_s B^*_\parallel \textrm d p_\parallel
 \textrm d \mu\)</span> (for the control variate, of <span class="math notranslate nohighlight">\(f_s - f_{0,s}\)</span>), the coefficients <code class="docutils literal notranslate"><span class="pre">j_coeffs</span></code>
 <span class="math notranslate nohighlight">\(c_s\)</span>, the skin coefficient <code class="docutils literal notranslate"><span class="pre">skin</span></code> <span class="math notranslate nohighlight">\(K = \sigma \sum_s c_s n_s/(\varepsilon_s n_0)\)</span> and the current
 coefficient <code class="docutils literal notranslate"><span class="pre">sigma</span></code> <span class="math notranslate nohighlight">\(\sigma\)</span> (from the model). This is the parallel Ampère law
 <span class="math notranslate nohighlight">\(-\nabla \cdot \nabla_\perp A_\parallel = \sigma \sum_s c_s j_s(v_\parallel)\)</span> with <span class="math notranslate nohighlight">\(v_\parallel =
-u_\parallel - A^h_\parallel/\varepsilon_s\)</span> (the skin term cancels the part <span class="math notranslate nohighlight">\(-n_s A^h_\parallel/
+p_\parallel - A^h_\parallel/\varepsilon_s\)</span> (the skin term cancels the part <span class="math notranslate nohighlight">\(-n_s A^h_\parallel/
 \varepsilon_s\)</span> of the current). Then the pullback changes the splitting of <span class="math notranslate nohighlight">\(A_\parallel\)</span> at fixed
 <span class="math notranslate nohighlight">\(v_\parallel\)</span> (fixed distribution functions):</p>
 <div class="math notranslate nohighlight">
-\[A^s_\parallel \leftarrow A^s_\parallel + A^h_\parallel\,,\qquad u_\parallel \leftarrow u_\parallel -
+\[A^s_\parallel \leftarrow A^s_\parallel + A^h_\parallel\,,\qquad p_\parallel \leftarrow p_\parallel -
 \frac{A^h_\parallel(\mathbf X)}{\varepsilon_s}\,.\]</div>
 <p>The magnetic perturbation <span class="math notranslate nohighlight">\(\delta \mathbf B = \nabla A^s_\parallel \times \mathbf b_0\)</span> (variable
 <code class="docutils literal notranslate"><span class="pre">b_field</span></code>) is updated with <span class="math notranslate nohighlight">\(A^s_\parallel\)</span>. The skin term uses the density <span class="math notranslate nohighlight">\(n_0\)</span> of the MHD
 equilibrium: the background densities of the species must be <span class="math notranslate nohighlight">\(n_0\)</span> (ions) and <span class="math notranslate nohighlight">\(Z_i n_0 / |Z_e|\)</span>
 (electrons).</p>
 <p><strong>Semi-discrete problem.</strong> With the coefficients in <span class="math notranslate nohighlight">\(V^0_h\)</span> and the markers
-<span class="math notranslate nohighlight">\((\boldsymbol \eta_p, u_{\parallel,p}, w_p)\)</span>,</p>
+<span class="math notranslate nohighlight">\((\boldsymbol \eta_p, p_{\parallel,p}, w_p)\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[\left( \mathbb G^\top \mathbb M^1_\perp \mathbb G + K \mathbb M^0_{n_0} \right) (\mathbf a^s + \mathbf a^h)
-= K \mathbb M^0_{n_0} \mathbf a^s + \sigma \sum_s c_s \sum_p w_p u_{\parallel,p} \Lambda^0(\boldsymbol \eta_p)\,,\]</div>
+= K \mathbb M^0_{n_0} \mathbf a^s + \sigma \sum_s c_s \sum_p w_p p_{\parallel,p} \Lambda^0(\boldsymbol \eta_p)\,,\]</div>
 <p>with <a class="reference internal" href="dev-feec.html#struphy.feec.mass.WeightedMassOperators.M1perp" title="struphy.feec.mass.WeightedMassOperators.M1perp"><code class="xref py py-attr docutils literal notranslate"><span class="pre">M1perp</span></code></a> and
 <a class="reference internal" href="dev-feec.html#struphy.feec.mass.WeightedMassOperators.M0ad" title="struphy.feec.mass.WeightedMassOperators.M0ad"><code class="xref py py-attr docutils literal notranslate"><span class="pre">M0ad</span></code></a>
 (<code class="xref py py-class docutils literal notranslate"><span class="pre">ParallelAmpereSolver</span></code>), and
 <span class="math notranslate nohighlight">\(\mathbb M^2 \mathbf b = - \mathbb M^{21}_{\mathbf b_0} \mathbb G\, \mathbf a^s\)</span>
 (<code class="xref py py-class docutils literal notranslate"><span class="pre">MagneticPerturbationProjection</span></code>).</p>
 <p><strong>Time discretization.</strong> None (a constraint and a change of variables): the solve with the current markers,
-<span class="math notranslate nohighlight">\(\mathbf a^s \leftarrow \mathbf a^s + \mathbf a^h\)</span>, <span class="math notranslate nohighlight">\(u_{\parallel,p} \leftarrow u_{\parallel,p} -
+<span class="math notranslate nohighlight">\(\mathbf a^s \leftarrow \mathbf a^s + \mathbf a^h\)</span>, <span class="math notranslate nohighlight">\(p_{\parallel,p} \leftarrow p_{\parallel,p} -
 \mathbf a^{h\top} \Lambda^0(\boldsymbol \eta_p) / \varepsilon_s\)</span>
 (<code class="xref py py-class docutils literal notranslate"><span class="pre">MarkerParallelShift</span></code>), the control-variate weights at the new velocities and
 <span class="math notranslate nohighlight">\(\mathbf b\)</span>. In a splitting with the guiding-center pushers and
@@ -6028,7 +6028,7 @@ pullback applies the inductive parallel electric field <span class="math notrans
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>j_par</strong> (<em>list</em><em> of </em><a class="reference internal" href="dev-pic.html#struphy.pic.accumulation.particles_to_grid.ParticlesToGrid" title="struphy.pic.accumulation.particles_to_grid.ParticlesToGrid"><em>ParticlesToGrid</em></a>) – Parallel current deposits (<span class="math notranslate nohighlight">\(w_p u_{\parallel,p}\)</span>) of the ions and the electrons.</p></li>
+<li><p><strong>j_par</strong> (<em>list</em><em> of </em><a class="reference internal" href="dev-pic.html#struphy.pic.accumulation.particles_to_grid.ParticlesToGrid" title="struphy.pic.accumulation.particles_to_grid.ParticlesToGrid"><em>ParticlesToGrid</em></a>) – Parallel current deposits (<span class="math notranslate nohighlight">\(w_p p_{\parallel,p}\)</span>) of the ions and the electrons.</p></li>
 <li><p><strong>j_coeffs</strong> (<em>list</em><em> of </em><em>float</em>) – Coefficients <span class="math notranslate nohighlight">\(c_s\)</span> of the currents.</p></li>
 <li><p><strong>skin</strong> (<em>float</em>) – Skin coefficient <span class="math notranslate nohighlight">\(K &gt; 0\)</span>.</p></li>
 <li><p><strong>sigma</strong> (<em>float</em>) – Coefficient <span class="math notranslate nohighlight">\(\sigma\)</span> of the currents.</p></li>
