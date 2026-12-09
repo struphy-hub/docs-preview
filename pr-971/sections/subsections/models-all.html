@@ -1369,7 +1369,7 @@ it must stay small compared to the magnetic moments.</p></li>
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">doc_discretization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/struphy/models/vlasov_poisson_adiabatic_pauli.html#VlasovPoissonAdiabaticPauli.doc_discretization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.models.VlasovPoissonAdiabaticPauli.doc_discretization" title="Link to this definition">#</a></dt>
 <dd><p>Time integration is performed by the following propagators (in sequence).
 With Strang splitting, a time step is a drift by dt/2, the Poisson solve, a kick by dt/2 with the modified
-field E† = -grad(phi + epsilon mu <a href="#id5"><span class="problematic" id="id6">|B0|</span></a>), the rotation by v x B0 over the full dt, a second kick by dt/2 and a
+field E† = -grad(phi + epsilon mu <a href="#id13"><span class="problematic" id="id14">|B0|</span></a>), the rotation by v x B0 over the full dt, a second kick by dt/2 and a
 drift by dt/2. With <code class="docutils literal notranslate"><span class="pre">PushVxB(algo=&quot;implicit&quot;)</span></code> (Crank-Nicolson, i.e. the Cayley rotation) this is the Boris
 scheme of the classical Pauli particle (BAP2 in Xiao and Qin 2021), which gives the E x B and grad-B drifts for
 any dt / epsilon. The exact rotation (<code class="docutils literal notranslate"><span class="pre">algo=&quot;analytic&quot;</span></code>) and Lie-Trotter splitting do not; they need
@@ -1537,7 +1537,7 @@ it must stay small compared to the magnetic moments.</p></li>
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">doc_discretization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/struphy/models/vlasov_pauli.html#VlasovPauli.doc_discretization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.models.VlasovPauli.doc_discretization" title="Link to this definition">#</a></dt>
 <dd><p>Time integration is performed by the following propagators (in sequence).
 With Strang splitting, a time step is a drift by dt/2, a kick by dt/2 with the magnetic-moment force
--mu grad <a href="#id7"><span class="problematic" id="id8">|B0|</span></a>, the rotation by v x B0 over the full dt, a second kick by dt/2 and a drift by dt/2.
+-mu grad <a href="#id15"><span class="problematic" id="id16">|B0|</span></a>, the rotation by v x B0 over the full dt, a second kick by dt/2 and a drift by dt/2.
 With <code class="docutils literal notranslate"><span class="pre">PushVxB(algo=&quot;implicit&quot;)</span></code> (Crank-Nicolson, i.e. the Cayley rotation) this is the Boris scheme of the
 classical Pauli particle (BAP2 in Xiao and Qin 2021), which gives the grad-B and curvature drifts for any
 dt / epsilon. The exact rotation (<code class="docutils literal notranslate"><span class="pre">algo=&quot;analytic&quot;</span></code>) and Lie-Trotter splitting do not; they need dt &lt; epsilon.</p>
@@ -2287,6 +2287,10 @@ operator</p></li>
 <span class="math notranslate nohighlight">\(\phi\)</span> and <span class="math notranslate nohighlight">\(A_\parallel\)</span> (quasi-neutrality and parallel Ampère law), in the thermal normalization of
 the ions, solved in the mixed-variable formulation with pullback (as in standard gyrokinetic particle-in-cell
 codes).</p>
+<p>The mixed variables and the pullback after each time step follow <a class="footnote-reference brackets" href="#footcite-mishchenko2014" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-kleiber2016" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>
+(EUTERPE) and <a class="footnote-reference brackets" href="#footcite-mishchenko2019" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> (ORB5). The default time integration (<code class="docutils literal notranslate"><span class="pre">time_stepping=&quot;rk4&quot;</span></code>) is
+that of ORB5 <a class="footnote-reference brackets" href="#footcite-lanti2020" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>: explicit fourth-order Runge-Kutta for the markers and
+<span class="math notranslate nohighlight">\(A^s_\parallel\)</span>, with the potentials solved at every stage.</p>
 <p>Extends <a class="reference internal" href="#struphy.models.DriftKineticElectrostaticTwoSpecies" title="struphy.models.DriftKineticElectrostaticTwoSpecies"><code class="xref py py-class docutils literal notranslate"><span class="pre">DriftKineticElectrostaticTwoSpecies</span></code></a> by the parallel vector potential: the
 magnetic perturbation <span class="math notranslate nohighlight">\(\delta \mathbf B = \nabla A_\parallel \times \mathbf b_0\)</span> in the guiding-center
 motion, the inductive parallel electric field <span class="math notranslate nohighlight">\(-\partial_t A_\parallel\)</span> and the parallel Ampère law (no
@@ -2312,7 +2316,7 @@ from <code class="docutils literal notranslate"><span class="pre">base_units</sp
 <li><p><strong>epsilon_e</strong> (<em>float</em><em>, </em><em>optional</em>) – Normalized cyclotron period of the second species (with the sign of its charge). If <code class="docutils literal notranslate"><span class="pre">None</span></code>, computed from
 <code class="docutils literal notranslate"><span class="pre">base_units</span></code> and the charge/mass numbers.</p></li>
 <li><p><strong>time_stepping</strong> (<em>{&quot;rk4&quot;</em><em>, </em><em>&quot;split&quot;}</em>) – Time discretization (default: <code class="docutils literal notranslate"><span class="pre">&quot;rk4&quot;</span></code>). <code class="docutils literal notranslate"><span class="pre">&quot;rk4&quot;</span></code>: one propagator, explicit Runge-Kutta for all unknowns
-with the potentials solved at every stage (as in EUTERPE/ORB5). <code class="docutils literal notranslate"><span class="pre">&quot;split&quot;</span></code>: the propagators of
+with the potentials solved at every stage (as in ORB5). <code class="docutils literal notranslate"><span class="pre">&quot;split&quot;</span></code>: the propagators of
 <a class="reference internal" href="#struphy.models.DriftKineticElectrostaticTwoSpecies" title="struphy.models.DriftKineticElectrostaticTwoSpecies"><code class="xref py py-class docutils literal notranslate"><span class="pre">DriftKineticElectrostaticTwoSpecies</span></code></a> (with the magnetic perturbation in the pushers),
 the ideal Ohm’s law for the symplectic part of <span class="math notranslate nohighlight">\(A_\parallel\)</span> and the parallel Ampère law with the
 pullback, in operator splitting (first order in time, cheaper per step). The split scheme needs the
@@ -2499,13 +2503,13 @@ and the parallel velocities after (symplectic Euler for the Alfvén oscillation)
 <dd><p>Electromagnetic drift kinetics with kinetic electrons in the potential formulation of standard
 gyrokinetic particle-in-cell codes (EUTERPE, ORB5): the quasi-neutrality equation for <span class="math notranslate nohighlight">\(\phi\)</span> and the
 parallel Ampère law for <span class="math notranslate nohighlight">\(A_\parallel\)</span> are solved at every time step (<code class="docutils literal notranslate"><span class="pre">time_stepping=&quot;split&quot;</span></code>) or at
-every Runge-Kutta stage (<code class="docutils literal notranslate"><span class="pre">time_stepping=&quot;rk4&quot;</span></code>, as in these codes). The parallel Ampère law is
-a constraint (the quasi-neutral limit has no evolution equation for <span class="math notranslate nohighlight">\(E_\parallel\)</span>); it is solved in the
-mixed-variable formulation with pullback (Mishchenko et al. 2014, Kleiber et al. 2016): the symplectic part
-<span class="math notranslate nohighlight">\(A^s_\parallel\)</span> evolves by the ideal Ohm’s law <span class="math notranslate nohighlight">\(\partial_t A^s_\parallel = -\mathbf b_0 \cdot
-\nabla \phi\)</span>, the Hamiltonian part <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> solves an Ampère law with the skin term and is
-moved into <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> after each step, which mitigates the cancellation problem of the
-Hamiltonian formulation (<span class="math notranslate nohighlight">\(A^s_\parallel = 0\)</span>). It is the reference for the field formulations
+every Runge-Kutta stage (<code class="docutils literal notranslate"><span class="pre">time_stepping=&quot;rk4&quot;</span></code>, as in ORB5 <a class="footnote-reference brackets" href="#footcite-lanti2020" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>). The parallel Ampère
+law is a constraint (the quasi-neutral limit has no evolution equation for <span class="math notranslate nohighlight">\(E_\parallel\)</span>); it is solved
+in the mixed-variable formulation with pullback <a class="footnote-reference brackets" href="#footcite-mishchenko2014" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-kleiber2016" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-mishchenko2019" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>: the
+symplectic part <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> evolves by the ideal Ohm’s law <span class="math notranslate nohighlight">\(\partial_t A^s_\parallel =
+-\mathbf b_0 \cdot \nabla \phi\)</span>, the Hamiltonian part <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> solves an Ampère law with the
+skin term and is moved into <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> after each step, which mitigates the cancellation problem
+of the Hamiltonian formulation (<span class="math notranslate nohighlight">\(A^s_\parallel = 0\)</span>). It is the reference for the field formulations
 <a class="reference internal" href="#struphy.models.DriftKineticMaxwellTwoSpecies" title="struphy.models.DriftKineticMaxwellTwoSpecies"><code class="xref py py-class docutils literal notranslate"><span class="pre">DriftKineticMaxwellTwoSpecies</span></code></a> (constrained or regularized). The time step of both
 explicit schemes is limited by the <span class="math notranslate nohighlight">\(\omega_H\)</span> mode and the electron transit.</p>
 </dd></dl>
@@ -6202,7 +6206,7 @@ pressureless fluid), set <code class="docutils literal notranslate"><span class=
 <dd><p>ViscousEulerSPH is the particle-based SPH fluid model with pressure and
 viscosity. It is intended for meshfree fluid experiments rather than FEEC-based field simulations.
 The pressure force follows from a discrete Lagrangian of the particles (variational SPH, see
-<a class="footnote-reference brackets" href="#footcite-bonet2004" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> and <a class="reference internal" href="numerics-sph.html#sph-pressure"><span class="std std-ref">Discrete Lagrangian and pressure force</span></a>); the viscous force is added to the resulting equations of
+<a class="footnote-reference brackets" href="#footcite-bonet2004" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a> and <a class="reference internal" href="numerics-sph.html#sph-pressure"><span class="std std-ref">Discrete Lagrangian and pressure force</span></a>); the viscous force is added to the resulting equations of
 motion (see <a class="reference internal" href="numerics-sph.html#sph-viscosity"><span class="std std-ref">Viscosity</span></a>).</p>
 <p>In the SPH family it extends <a class="reference internal" href="#struphy.models.EulerSPH" title="struphy.models.EulerSPH"><code class="xref py py-class docutils literal notranslate"><span class="pre">EulerSPH</span></code></a> by the viscous force and inherits its
 species, propagators and scalars.</p>
@@ -6324,7 +6328,7 @@ dissipated by the viscosity:</p>
 <dt class="sig sig-object py" id="struphy.models.IncompressibleNavierStokesSPH.doc_discretization">
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">doc_discretization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../_modules/struphy/models/incompressible_navier_stokes_sph.html#IncompressibleNavierStokesSPH.doc_discretization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.models.IncompressibleNavierStokesSPH.doc_discretization" title="Link to this definition">#</a></dt>
 <dd><p>Time integration is performed by the following propagators (in sequence). The pressure is computed with
-Chorin’s projection method <a class="footnote-reference brackets" href="#footcite-chorin1968" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>: <code class="docutils literal notranslate"><span class="pre">pressure_poisson</span></code> solves a Poisson equation for the pressure with the
+Chorin’s projection method <a class="footnote-reference brackets" href="#footcite-chorin1968" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>: <code class="docutils literal notranslate"><span class="pre">pressure_poisson</span></code> solves a Poisson equation for the pressure with the
 divergence of the velocity (divided by the time step) on the right-hand side, and <code class="docutils literal notranslate"><span class="pre">chorin_projection</span></code>
 pushes the velocities with the pressure force, which makes them divergence free. This needs
 <code class="docutils literal notranslate"><span class="pre">Time(split_algo=&quot;LieTrotter&quot;)</span></code>.</p>
@@ -6343,7 +6347,7 @@ pushes the velocities with the pressure force, which makes them divergence free.
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">doc_long_description</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/struphy/models/incompressible_navier_stokes_sph.html#IncompressibleNavierStokesSPH.doc_long_description"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.models.IncompressibleNavierStokesSPH.doc_long_description" title="Link to this definition">#</a></dt>
 <dd><p>IncompressibleNavierStokesSPH is the particle-based SPH model of an incompressible, viscous fluid. The
 pressure is not given by an equation of state but is the Lagrange multiplier of the incompressibility
-constraint, computed on the FEEC grid with Chorin’s projection method <a class="footnote-reference brackets" href="#footcite-chorin1968" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p>
+constraint, computed on the FEEC grid with Chorin’s projection method <a class="footnote-reference brackets" href="#footcite-chorin1968" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>.</p>
 <p>In the SPH family it extends <a class="reference internal" href="#struphy.models.ColdEulerSPH" title="struphy.models.ColdEulerSPH"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColdEulerSPH</span></code></a> by the viscous force and the
 incompressibility constraint, and inherits its species, propagators and scalars.</p>
 </dd></dl>
@@ -8486,15 +8490,35 @@ and profiling of the solver in a given MHD equilibrium.</p>
 <section id="references">
 <h1>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h1>
 <p>References cited in the model docstrings above.</p>
-<div class="docutils container" id="id4">
+<div class="docutils container" id="id12">
 <aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-mishchenko2014" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id6">2</a>)</span>
+<p>Alexey Mishchenko, Axel Könies, Ralf Kleiber, and Michael Cole. Pullback transformation in gyrokinetic electromagnetic simulations. <em>Physics of Plasmas</em>, 21(9):092110, 2014. <a class="reference external" href="https://doi.org/10.1063/1.4895501">doi:10.1063/1.4895501</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-kleiber2016" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id7">2</a>)</span>
+<p>R. Kleiber, R. Hatzky, A. Könies, A. Mishchenko, and E. Sonnendrücker. An explicit large time step particle-in-cell scheme for nonlinear gyrokinetic simulations in the electromagnetic regime. <em>Physics of Plasmas</em>, 23(3):032501, 2016. <a class="reference external" href="https://doi.org/10.1063/1.4942788">doi:10.1063/1.4942788</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-mishchenko2019" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id8">2</a>)</span>
+<p>Alexey Mishchenko, Alberto Bottino, Alessandro Biancalani, Roman Hatzky, Thomas Hayward-Schneider, Noé Ohana, Emmanuel Lanti, Stephan Brunner, Laurent Villard, Matthias Borchardt, Ralf Kleiber, and Axel Könies. Pullback scheme implementation in ORB5. <em>Computer Physics Communications</em>, 238:194–202, 2019. <a class="reference external" href="https://doi.org/10.1016/j.cpc.2018.12.002">doi:10.1016/j.cpc.2018.12.002</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-lanti2020" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id4">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
+<p>E. Lanti, N. Ohana, N. Tronko, T. Hayward-Schneider, A. Bottino, B. F. McMillan, A. Mishchenko, A. Scheinberg, A. Biancalani, P. Angelino, S. Brunner, J. Dominski, P. Donnel, C. Gheller, R. Hatzky, A. Jocksch, S. Jolliet, Z. X. Lu, J. P. Martin Collar, I. Novikau, E. Sonnendrücker, T. Vernay, and L. Villard. ORB5: A global electromagnetic gyrokinetic code using the PIC approach in toroidal geometry. <em>Computer Physics Communications</em>, 251:107072, 2020. <a class="reference external" href="https://doi.org/10.1016/j.cpc.2019.107072">doi:10.1016/j.cpc.2019.107072</a>.</p>
+</aside>
 <aside class="footnote brackets" id="footcite-bonet2004" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">5</a><span class="fn-bracket">]</span></span>
 <p>J. Bonet, S. Kulasegaram, M. X. Rodriguez-Paz, and M. Profit. Variational formulation for the smooth particle hydrodynamics (SPH) simulation of fluid and solid problems. <em>Computer Methods in Applied Mechanics and Engineering</em>, 193(12–14):1245–1256, 2004. <a class="reference external" href="https://doi.org/10.1016/j.cma.2003.12.018">doi:10.1016/j.cma.2003.12.018</a>.</p>
 </aside>
 <aside class="footnote brackets" id="footcite-chorin1968" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id3">2</a>)</span>
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id10">1</a>,<a role="doc-backlink" href="#id11">2</a>)</span>
 <p>Alexandre Joel Chorin. Numerical solution of the Navier-Stokes equations. <em>Mathematics of Computation</em>, 22(104):745–762, 1968. <a class="reference external" href="https://doi.org/10.1090/S0025-5718-1968-0242392-2">doi:10.1090/S0025-5718-1968-0242392-2</a>.</p>
 </aside>
 </aside>
