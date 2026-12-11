@@ -5572,8 +5572,8 @@ species (<code class="docutils literal notranslate"><span class="pre">em_fields<
 </dd></dl>
 
 </section>
-<section id="fluid-family">
-<h1>Fluid Family<a class="headerlink" href="#fluid-family" title="Link to this heading">#</a></h1>
+<section id="variational-fluid-family">
+<h1>Variational Fluid Family<a class="headerlink" href="#variational-fluid-family" title="Link to this heading">#</a></h1>
 <p>Nonlinear fluid and MHD models discretized variationally (forces as the variations of a discrete Lagrangian, energy
 conserving time stepping). The root <code class="docutils literal notranslate"><span class="pre">ColdFluid</span></code> is the free flow of a pressureless fluid; each child adds forces
 (propagators) and inherits the species, propagators and scalars of its parent (see <a class="reference internal" href="../dev_guide.html#model-anatomy"><span class="std std-ref">Anatomy of a model</span></a>). The MHD
@@ -5611,7 +5611,7 @@ its visco-resistive child.</p>
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">struphy.models.</span></span><span class="sig-name descname"><span class="pre">ColdFluid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_units</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../api_guide.html#struphy.BaseUnits" title="struphy.io.options.BaseUnits"><span class="pre">BaseUnits</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">BaseUnits(x=1.0,</span> <span class="pre">B=1.0,</span> <span class="pre">n=1.0,</span> <span class="pre">kBT=None)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mass_number</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/struphy/models/cold_fluid.html#ColdFluid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.models.ColdFluid" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="models-base.html#struphy.models.base.StruphyModel" title="struphy.models.base.StruphyModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">StruphyModel</span></code></a></p>
 <p>Cold (pressureless) fluid: free flow without forces, discretized with a variational method.</p>
-<p>Root of the fluid family of nonlinear variational models (<a class="reference internal" href="#struphy.models.BarotropicFluid" title="struphy.models.BarotropicFluid"><code class="xref py py-class docutils literal notranslate"><span class="pre">BarotropicFluid</span></code></a>,
+<p>Root of the variational fluid family of nonlinear models (<a class="reference internal" href="#struphy.models.BarotropicFluid" title="struphy.models.BarotropicFluid"><code class="xref py py-class docutils literal notranslate"><span class="pre">BarotropicFluid</span></code></a>,
 <a class="reference internal" href="#struphy.models.CompressibleFluid" title="struphy.models.CompressibleFluid"><code class="xref py py-class docutils literal notranslate"><span class="pre">CompressibleFluid</span></code></a>, <a class="reference internal" href="#struphy.models.ViscousFluid" title="struphy.models.ViscousFluid"><code class="xref py py-class docutils literal notranslate"><span class="pre">ViscousFluid</span></code></a>, <a class="reference internal" href="#struphy.models.MHD" title="struphy.models.MHD"><code class="xref py py-class docutils literal notranslate"><span class="pre">MHD</span></code></a>,
 …), which add forces (propagators) to the free flow. Formerly named <code class="docutils literal notranslate"><span class="pre">VariationalPressurelessFluid</span></code>.</p>
 <dl class="field-list simple">
@@ -5770,8 +5770,8 @@ H = \int_\Omega \left( \rho \frac{|\mathbf u|^2}{2} + \frac{\rho^2}{2} \right) \
 <dl class="py method">
 <dt class="sig sig-object py" id="struphy.models.BarotropicFluid.doc_long_description">
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">doc_long_description</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/struphy/models/barotropic_fluid.html#BarotropicFluid.doc_long_description"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.models.BarotropicFluid.doc_long_description" title="Link to this definition">#</a></dt>
-<dd><p>The simplest compressible model of the fluid family: density and velocity only, with a barotropic closure
-instead of an equation for the entropy or the pressure.</p>
+<dd><p>The simplest compressible model of the variational fluid family: density and velocity only, with a
+barotropic closure instead of an equation for the entropy or the pressure.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -5891,7 +5891,7 @@ energy and entropy:</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="struphy.models.CompressibleFluid.doc_long_description">
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">doc_long_description</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/struphy/models/compressible_fluid.html#CompressibleFluid.doc_long_description"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.models.CompressibleFluid.doc_long_description" title="Link to this definition">#</a></dt>
-<dd><p>The entropy-based compressible fluid of the fluid family. Its children add viscosity
+<dd><p>The entropy-based compressible fluid of the variational fluid family. Its children add viscosity
 (<a class="reference internal" href="#struphy.models.ViscousFluid" title="struphy.models.ViscousFluid"><code class="xref py py-class docutils literal notranslate"><span class="pre">ViscousFluid</span></code></a>) or the magnetic field (<a class="reference internal" href="#struphy.models.MHD" title="struphy.models.MHD"><code class="xref py py-class docutils literal notranslate"><span class="pre">MHD</span></code></a>).</p>
 </dd></dl>
 
@@ -6004,8 +6004,8 @@ internal-energy closure, as <a class="reference internal" href="#struphy.models.
 <dl class="py method">
 <dt class="sig sig-object py" id="struphy.models.ViscousFluid.doc_long_description">
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">doc_long_description</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/struphy/models/viscous_fluid.html#ViscousFluid.doc_long_description"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#struphy.models.ViscousFluid.doc_long_description" title="Link to this definition">#</a></dt>
-<dd><p>The viscous member of the fluid family: compressible hydrodynamics with entropy transport and viscous
-heating, without magnetic field. The viscous heating keeps the total energy constant.</p>
+<dd><p>The viscous member of the variational fluid family: compressible hydrodynamics with entropy transport and
+viscous heating, without magnetic field. The viscous heating keeps the total energy constant.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -9312,7 +9312,7 @@ and profiling of the solver in a given MHD equilibrium.</p>
 </li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#fluid-family">Fluid Family</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#variational-fluid-family">Variational Fluid Family</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#struphy.models.ColdFluid"><code class="docutils literal notranslate"><span class="pre">ColdFluid</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#struphy.models.ColdFluid.doc_pde"><code class="docutils literal notranslate"><span class="pre">ColdFluid.doc_pde()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#struphy.models.ColdFluid.doc_normalization"><code class="docutils literal notranslate"><span class="pre">ColdFluid.doc_normalization()</span></code></a></li>

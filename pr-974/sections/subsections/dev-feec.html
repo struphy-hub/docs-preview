@@ -5917,7 +5917,8 @@ approximation <span class="math notranslate nohighlight">\(\tilde{\mathbb T}\)</
 \[A = \mathbb L^T \mathbb M_{\textrm{mid}} \mathbb L + \sigma \, \mathbb S \,,\]</div>
 <p>with <code class="docutils literal notranslate"><span class="pre">mid</span></code> (default: the mass operator of the codomain of <span class="math notranslate nohighlight">\(\mathbb L\)</span>) and <code class="docutils literal notranslate"><span class="pre">stab</span></code> (default: of its
 domain). The weights of <code class="docutils literal notranslate"><span class="pre">mid</span></code> and <code class="docutils literal notranslate"><span class="pre">stab</span></code> are approximated by separable shapes (separately, and per diagonal
-block with <code class="docutils literal notranslate"><span class="pre">block_shapes</span></code>), times the mean of each block; the off-diagonal blocks of <code class="docutils literal notranslate"><span class="pre">mid</span></code> are neglected. Each diagonal block of <span class="math notranslate nohighlight">\(A\)</span> is then a
+block with <code class="docutils literal notranslate"><span class="pre">block_shapes</span></code>), times the mean of each block; the off-diagonal blocks of <code class="docutils literal notranslate"><span class="pre">mid</span></code> are neglected (unless
+<code class="docutils literal notranslate"><span class="pre">mid_offdiagonal</span></code>). Each diagonal block of <span class="math notranslate nohighlight">\(A\)</span> is then a
 sum of Kronecker products <span class="math notranslate nohighlight">\(\sum_t c_t F_{t,1} \otimes F_{t,2} \otimes F_{t,3} + \sigma_c M_1 \otimes M_2
 \otimes M_3\)</span> (block Jacobi in the components of the domain). It is inverted in the basis
 <span class="math notranslate nohighlight">\(U_1 \otimes U_2 \otimes U_3\)</span> of the generalized eigenproblems <span class="math notranslate nohighlight">\(\hat S_d U_d = M_d U_d \Lambda_d\)</span> of
@@ -5962,6 +5963,21 @@ separable shape, instead of one shape common to all blocks (default False; used 
 (block Jacobi), so this costs nothing and is exact for separable weights with different profiles per
 component, as the metric coefficients of curvilinear maps (e.g. <span class="math notranslate nohighlight">\(G_{22} \sqrt g \propto r^3\)</span> for the
 poloidal component of a vector field in a torus); in a Cartesian geometry all blocks have the same shape.</p></li>
+<li><p><strong>mid_offdiagonal</strong> (<em>bool</em>) – General operators only: keep the off-diagonal blocks of <code class="docutils literal notranslate"><span class="pre">mid</span></code> (default False: neglected). Each block
+<span class="math notranslate nohighlight">\((r, r')\)</span> of <span class="math notranslate nohighlight">\(\mathbb M_{\textrm{mid}}\)</span> adds the terms <span class="math notranslate nohighlight">\(\mathbb L_{rc}^\top
+\mathbb M_{\textrm{mid}, rr'} \mathbb L_{r'c}\)</span> to the diagonal block <span class="math notranslate nohighlight">\(c\)</span>, with the separable
+approximation <span class="math notranslate nohighlight">\(\bar w_{rr'} \prod_d (p_d / \bar w_{rr'})\)</span> of the weight of the block (<span class="math notranslate nohighlight">\(p_d\)</span> its
+profile along <span class="math notranslate nohighlight">\(\eta_d\)</span>, i.e. its mean over the other directions; the mean <span class="math notranslate nohighlight">\(\bar w_{rr'}\)</span> may be
+negative; each off-diagonal block has its own shape, the diagonal blocks the common one unless
+<code class="docutils literal notranslate"><span class="pre">block_shapes</span></code>) and the 1d mass matrices between the spline bases of the components <span class="math notranslate nohighlight">\(r\)</span> and
+<span class="math notranslate nohighlight">\(r'\)</span>. Like all terms, they enter by their diagonal in the eigenbasis of the fast diagonalization; this
+is exact for constant (or separable) weights on the logical cube, while for non-separable weights the
+cancellation between the blocks is only approximate (and the approximation is not guaranteed to stay
+positive definite). Needs <code class="docutils literal notranslate"><span class="pre">weights=&quot;average&quot;</span></code>. Needed when the operator is small only through a
+cancellation between the blocks, e.g. <span class="math notranslate nohighlight">\(\mathbb L^\top \mathbb M^1_\perp \mathbb L\)</span> for
+<span class="math notranslate nohighlight">\(\mathbb L\)</span> the projection of <span class="math notranslate nohighlight">\(\psi\, \mathbf b_0\)</span> with <span class="math notranslate nohighlight">\(\mathbf b_0\)</span> oblique to the
+grid (used in the parallel correction of
+<a class="reference internal" href="propagators-avail.html#struphy.propagators.drift_kinetic_maxwell_coupling.DriftKineticMaxwellCoupling" title="struphy.propagators.drift_kinetic_maxwell_coupling.DriftKineticMaxwellCoupling"><code class="xref py py-class docutils literal notranslate"><span class="pre">DriftKineticMaxwellCoupling</span></code></a>).</p></li>
 </ul>
 </dd>
 </dl>
