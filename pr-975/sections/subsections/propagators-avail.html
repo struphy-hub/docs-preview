@@ -5769,6 +5769,63 @@ currents <span class="math notranslate nohighlight">\(j_s(p_\parallel) = \iint p
 <span class="math notranslate nohighlight">\(p_\parallel \leftarrow p_\parallel - A^h_\parallel/\varepsilon_s\)</span> (at fixed <span class="math notranslate nohighlight">\(v_\parallel\)</span>, hence
 fixed <span class="math notranslate nohighlight">\(f_s\)</span>) resets <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> to (nearly) zero, which keeps the skin term
 <span class="math notranslate nohighlight">\(K n_0 A^h_\parallel\)</span> and the marker current, which nearly cancel, small (cancellation problem).</p>
+<p><em>Relation to the</em> <span class="math notranslate nohighlight">\(v_\parallel\)</span> <em>formulation.</em> These are the equations of the model (in the physical
+parallel velocity <span class="math notranslate nohighlight">\(v_\parallel\)</span>, see <a class="reference internal" href="models-all.html#struphy.models.DriftKineticElectromagneticTwoSpecies" title="struphy.models.DriftKineticElectromagneticTwoSpecies"><code class="xref py py-class docutils literal notranslate"><span class="pre">DriftKineticElectromagneticTwoSpecies</span></code></a>)
+after the change of variables <span class="math notranslate nohighlight">\(A_\parallel = A^s_\parallel + A^h_\parallel\)</span>, <span class="math notranslate nohighlight">\(p_\parallel =
+v_\parallel + A^h_\parallel/\varepsilon_s\)</span>. In the Lagrangian of the model, <span class="math notranslate nohighlight">\((A_\parallel + \varepsilon_s
+v_\parallel)\, \mathbf b_0 = (A^s_\parallel + \varepsilon_s p_\parallel)\, \mathbf b_0\)</span> (only
+<span class="math notranslate nohighlight">\(A^s_\parallel\)</span> in the symplectic part) and <span class="math notranslate nohighlight">\(\frac{v_\parallel^2}{2} = \frac{p_\parallel^2}{2} -
+\frac{p_\parallel A^h_\parallel}{\varepsilon_s} + \frac{(A^h_\parallel)^2}{2 \varepsilon_s^2}\)</span>, where the last
+term is taken with the equilibrium densities <span class="math notranslate nohighlight">\(n_{0,i} = n_0\)</span>, <span class="math notranslate nohighlight">\(n_{0,e} = Z_i n_0 / |Z_e|\)</span>, like the
+polarization term (polarization factor <span class="math notranslate nohighlight">\(P = 1 + \frac{m_e n_{0,e}}{m_i n_{0,i}}\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}L = &amp;\sum_s \frac{m_s}{m_i} \int f_s \left[ \frac{1}{\varepsilon_s} \left( \mathbf A_0
++ (A^s_\parallel + \varepsilon_s p_\parallel)\, \mathbf b_0 \right) \cdot \dot{\mathbf X}
+- \frac{p_\parallel^2}{2} + \frac{p_\parallel A^h_\parallel}{\varepsilon_s} - \mu |B_0|
+- \frac{\phi}{\varepsilon_s} \right] \textrm d \Omega_s
+- \sum_s \frac{m_s}{m_i} \int n_{0,s} \frac{(A^h_\parallel)^2}{2 \varepsilon_s^2} \,\textrm d \mathbf x
+\\
+&amp;+ \frac{1}{2} \int P \frac{n_0}{|\mathbf B_0|^2} \left( |\nabla_\perp \phi|^2
++ \alpha_\parallel |\nabla_\parallel \phi|^2 \right) \textrm d \mathbf x
+- \frac{1}{2 \varepsilon_i^2 \kappa_i^2} \int |\nabla_\perp (A^s_\parallel + A^h_\parallel)|^2
+\,\textrm d \mathbf x\,.\end{split}\]</div>
+<p>Its variations with respect to the trajectories, <span class="math notranslate nohighlight">\(\phi\)</span> and <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> give the equations
+above; <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> is not varied, the ideal Ohm’s law is imposed. The current in <span class="math notranslate nohighlight">\(p_\parallel\)</span>
+exceeds the one in <span class="math notranslate nohighlight">\(v_\parallel\)</span> by <span class="math notranslate nohighlight">\(n_s A^h_\parallel / \varepsilon_s\)</span>; the skin term cancels this
+excess up to <span class="math notranslate nohighlight">\((n_s - n_{0,s}) A^h_\parallel / \varepsilon_s\)</span>. Up to this term (quadratic in the
+perturbations), terms quadratic in <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> and terms of order <span class="math notranslate nohighlight">\(A^h_\parallel \nabla \times
+\mathbf b_0\)</span>, the mixed system is the <span class="math notranslate nohighlight">\(v_\parallel\)</span> system for any split of <span class="math notranslate nohighlight">\(A_\parallel\)</span>:
+<span class="math notranslate nohighlight">\(A^h_\parallel = 0\)</span> is the <span class="math notranslate nohighlight">\(v_\parallel\)</span> (symplectic) formulation, <span class="math notranslate nohighlight">\(A^s_\parallel = 0\)</span> the
+<span class="math notranslate nohighlight">\(p_\parallel\)</span> (Hamiltonian) formulation. The ideal Ohm’s law fixes the split: the parallel force of
+<span class="math notranslate nohighlight">\(\phi\)</span> and the inductive force of <span class="math notranslate nohighlight">\(A^s_\parallel\)</span> cancel in <span class="math notranslate nohighlight">\(\mathbf b_0 \cdot \mathbf E^*_s\)</span>,
+and <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> stays small. The energy</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}W = &amp;\sum_s \frac{m_s}{m_i} \iiint f_s B^*_\parallel \left( \frac{p_\parallel^2}{2}
+- \frac{p_\parallel A^h_\parallel}{\varepsilon_s} + \mu |B_0| \right)
+\textrm d p_\parallel \textrm d \mu \,\textrm d \mathbf x
++ \sum_s \frac{m_s}{m_i} \int n_{0,s} \frac{(A^h_\parallel)^2}{2 \varepsilon_s^2} \,\textrm d \mathbf x
+\\
+&amp;+ \frac{1}{2} \int P \frac{n_0}{|\mathbf B_0|^2} \left( |\nabla_\perp \phi|^2
++ \alpha_\parallel |\nabla_\parallel \phi|^2 \right) \textrm d \mathbf x
++ \frac{1}{2 \varepsilon_i^2 \kappa_i^2} \int |\nabla_\perp (A^s_\parallel + A^h_\parallel)|^2
+\,\textrm d \mathbf x\end{split}\]</div>
+<p>(static, uniform <span class="math notranslate nohighlight">\(\mathbf B_0\)</span>, periodic boundaries) is conserved up to a term cubic in the
+perturbations, since the ideal Ohm’s law is imposed and not variational,
+<span class="math notranslate nohighlight">\(\frac{\textrm d W}{\textrm d t} = \sum_s \frac{m_s}{m_i \varepsilon_s^2} \int (n_s - n_{0,s})
+A^h_\parallel \partial_t A^s_\parallel \,\textrm d \mathbf x\)</span>; the pullback changes <span class="math notranslate nohighlight">\(W\)</span> by the cubic term
+<span class="math notranslate nohighlight">\(\sum_s \frac{m_s}{m_i} \int (n_s - n_{0,s}) \frac{(A^h_\parallel)^2}{2 \varepsilon_s^2} \textrm d
+\mathbf x\)</span>. The model’s scalars are <span class="math notranslate nohighlight">\(W\)</span> at <span class="math notranslate nohighlight">\(A^h_\parallel = 0\)</span>.</p>
+<p><em>Why mixed variables (explicit schemes only).</em> In the <span class="math notranslate nohighlight">\(v_\parallel\)</span> formulation the parallel force contains
+<span class="math notranslate nohighlight">\(\partial_t A_\parallel\)</span>, which an explicit scheme cannot evaluate without an extra (implicit) equation; the
+<span class="math notranslate nohighlight">\(p_\parallel\)</span> formulation avoids it, but its skin term with the equilibrium density and the marker current
+nearly cancel (cancellation problem, noise amplified by <span class="math notranslate nohighlight">\(m_i/m_e\)</span>). The mixed variables with the ideal Ohm’s
+law and the pullback keep <span class="math notranslate nohighlight">\(A^h_\parallel\)</span>, hence the cancellation error, small, and need no
+<span class="math notranslate nohighlight">\(\partial_t A_\parallel\)</span> beyond <span class="math notranslate nohighlight">\(\partial_t A^s_\parallel = -\mathbf b_0 \cdot \nabla \phi\)</span>. The split
+of <span class="math notranslate nohighlight">\(A_\parallel\)</span> is a choice of representation, the physical state does not depend on it up to the terms
+above. An implicit scheme
+in <span class="math notranslate nohighlight">\(v_\parallel\)</span> needs none of this, see
+<a class="reference internal" href="#struphy.propagators.drift_kinetic_parallel_implicit.DriftKineticParallelImplicit" title="struphy.propagators.drift_kinetic_parallel_implicit.DriftKineticParallelImplicit"><code class="xref py py-class docutils literal notranslate"><span class="pre">DriftKineticParallelImplicit</span></code></a>
+(<code class="docutils literal notranslate"><span class="pre">time_stepping=&quot;split&quot;</span></code> of the model).</p>
 <p><strong>Semi-discrete problem.</strong> <span class="math notranslate nohighlight">\(\boldsymbol \phi, \mathbf a^s, \mathbf a^h \in \mathbb R^{N_0}\)</span> are the
 coefficients in <span class="math notranslate nohighlight">\(V^0_h\)</span>, the markers <span class="math notranslate nohighlight">\((\boldsymbol \eta_p, p_{\parallel,p}, \mu_p, w_p)\)</span>:</p>
 <div class="math notranslate nohighlight">
@@ -5968,7 +6025,25 @@ weights <span class="math notranslate nohighlight">\(w_{0,p}\)</span> in the kin
 \boldsymbol \rho(\boldsymbol \eta^{n+1})\)</span> holds up to the error of the predictor (or exactly, with
 <code class="docutils literal notranslate"><span class="pre">resolve_potential=True</span></code>, at the price of exact energy conservation). The implicitness acts as a parallel
 polarization <span class="math notranslate nohighlight">\((\Delta t/2)^2 \sum_p D_p \mathbf g_p \mathbf g_p^\top\)</span>: the scheme is stable for any
-<span class="math notranslate nohighlight">\(\Delta t\)</span>, also for <span class="math notranslate nohighlight">\(\alpha_\parallel = 0\)</span>. With the control variate, the right-hand side uses the
+<span class="math notranslate nohighlight">\(\Delta t\)</span>, also for <span class="math notranslate nohighlight">\(\alpha_\parallel = 0\)</span>.</p>
+<p><em>No mixed variables needed.</em> The step stays in the physical parallel velocity <span class="math notranslate nohighlight">\(v_\parallel\)</span> and <code class="docutils literal notranslate"><span class="pre">a_par</span></code>
+is the total <span class="math notranslate nohighlight">\(A_\parallel\)</span>; there is no ideal Ohm’s law and no separate pullback, unlike the explicit
+<a class="reference internal" href="#struphy.propagators.drift_kinetic_pullback_rk4.DriftKineticPullbackRK4" title="struphy.propagators.drift_kinetic_pullback_rk4.DriftKineticPullbackRK4"><code class="xref py py-class docutils literal notranslate"><span class="pre">DriftKineticPullbackRK4</span></code></a>. The mixed variables
+(<span class="math notranslate nohighlight">\(A_\parallel = A^s_\parallel + A^h_\parallel\)</span>, <span class="math notranslate nohighlight">\(p_\parallel = v_\parallel +
+A^h_\parallel/\varepsilon_s\)</span>) solve two problems of explicit schemes, neither of which arises here: (i) the
+inductive force <span class="math notranslate nohighlight">\(\partial_t A_\parallel\)</span> of the <span class="math notranslate nohighlight">\(v_\parallel\)</span> formulation is implicit, but here it is
+<span class="math notranslate nohighlight">\(2 \mathbf b/\Delta t\)</span> from the same linear system as <span class="math notranslate nohighlight">\(\bar{\boldsymbol \phi}\)</span>; (ii) the skin term
+and the marker current of the <span class="math notranslate nohighlight">\(p_\parallel\)</span> formulation nearly cancel (cancellation problem) when the skin
+term uses the equilibrium density, but here the skin part <span class="math notranslate nohighlight">\(\sum_p D_p \mathbf L_p \mathbf L_p^\top\)</span> of the
+matrix is assembled from the same markers as the current, so nothing cancels. Since the split of
+<span class="math notranslate nohighlight">\(A_\parallel\)</span> does not change the physical state (up to terms cubic in the perturbations), an Ohm’s law
+step would essentially only change the unknowns of the linear system. Read in mixed variables
+(<span class="math notranslate nohighlight">\(A^s_\parallel = \mathbf a^n\)</span> frozen in the step), <span class="math notranslate nohighlight">\(\mathbf b\)</span> is <span class="math notranslate nohighlight">\(A^h_\parallel\)</span> at the
+mid-point (zero at the start of each step) and <span class="math notranslate nohighlight">\(2 \mathbf b\)</span> its value at the end:
+<span class="math notranslate nohighlight">\(\mathbf a^{n+1} = \mathbf a^n + 2 \mathbf b\)</span> moves it into the field, and <span class="math notranslate nohighlight">\(v^{n+1}_{\parallel,p} = 2
+\bar v_{\parallel,p} - v^n_{\parallel,p}\)</span> contains the marker shift <span class="math notranslate nohighlight">\(-\frac{2}{\varepsilon_s} \mathbf
+L_p^\top \mathbf b\)</span>: the pullback, applied in every step.</p>
+<p>With the control variate, the right-hand side uses the
 weights <span class="math notranslate nohighlight">\(w_p\)</span> of <span class="math notranslate nohighlight">\(f - f_0\)</span> and the matrix the full-f weights (the energy is then conserved up to the
 noise of the background current). Supported: periodic marker boundary conditions, no pole, no polar splines.</p>
 <dl class="field-list simple">
