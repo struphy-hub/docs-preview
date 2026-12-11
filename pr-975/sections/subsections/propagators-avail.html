@@ -5987,11 +5987,16 @@ frozen in the step, and the constraints (quasi-neutrality and parallel Ampère l
 \mathbb M^1_{\perp,\alpha} \mathbb G\)</span> (the operator of
 <a class="reference internal" href="#struphy.propagators.gyrokinetic_poisson_solve.GyrokineticPoissonSolve" title="struphy.propagators.gyrokinetic_poisson_solve.GyrokineticPoissonSolve"><code class="xref py py-class docutils literal notranslate"><span class="pre">GyrokineticPoissonSolve</span></code></a>, scaled) and
 <span class="math notranslate nohighlight">\(\mathbb S = \mathbb G^\top \mathbb M^1_\perp \mathbb G\)</span>
-(<a class="reference internal" href="dev-feec.html#struphy.feec.mass.WeightedMassOperators.M1perp" title="struphy.feec.mass.WeightedMassOperators.M1perp"><code class="xref py py-attr docutils literal notranslate"><span class="pre">M1perp</span></code></a>): <span class="math notranslate nohighlight">\(\dot{\boldsymbol \eta}_p = v_{\parallel,p}
-\mathbf c_p\)</span>, <span class="math notranslate nohighlight">\(\dot v_{\parallel,p} = -\frac{1}{\varepsilon_s}(\mathbf c_p \cdot \hat\nabla \phi_h +
-\dot A_h)(\boldsymbol \eta_p) - \dots\)</span>, <span class="math notranslate nohighlight">\(\mathbb Q \boldsymbol \phi = \sum_p q_p w_p
-\Lambda^0(\boldsymbol \eta_p)\)</span>, <span class="math notranslate nohighlight">\(\frac1\beta \mathbb S \mathbf a = \sum_p q_p w_p v_{\parallel,p}
-\Lambda^0(\boldsymbol \eta_p)\)</span>.</p>
+(<a class="reference internal" href="dev-feec.html#struphy.feec.mass.WeightedMassOperators.M1perp" title="struphy.feec.mass.WeightedMassOperators.M1perp"><code class="xref py py-attr docutils literal notranslate"><span class="pre">M1perp</span></code></a>):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\dot{\boldsymbol \eta}_p &amp;= v_{\parallel,p} \mathbf c_p\,,
+\\
+\dot v_{\parallel,p} &amp;= -\frac{1}{\varepsilon_s} \left( \mathbf c_p \cdot \hat\nabla \phi_h
++ \dot A_h \right)(\boldsymbol \eta_p) - \mu_p\, \mathbf c_p \cdot \hat\nabla \hat B(\boldsymbol \eta_p)\,,
+\\
+\mathbb Q \boldsymbol \phi &amp;= \sum_p q_p w_p \Lambda^0(\boldsymbol \eta_p)\,,
+\\
+\frac1\beta \mathbb S \mathbf a &amp;= \sum_p q_p w_p v_{\parallel,p} \Lambda^0(\boldsymbol \eta_p)\,.\end{split}\]</div>
 <p><strong>Time discretization.</strong> The quasi-neutrality equation is solved for <span class="math notranslate nohighlight">\(\boldsymbol \phi^n\)</span> at the current
 positions (<a class="reference internal" href="#struphy.propagators.gyrokinetic_poisson_solve.GyrokineticPoissonSolve" title="struphy.propagators.gyrokinetic_poisson_solve.GyrokineticPoissonSolve"><code class="xref py py-class docutils literal notranslate"><span class="pre">GyrokineticPoissonSolve</span></code></a>, options
 <code class="docutils literal notranslate"><span class="pre">alpha_par</span></code>, <code class="docutils literal notranslate"><span class="pre">poisson_precond</span></code>, <code class="docutils literal notranslate"><span class="pre">poisson_solver_params</span></code>). Then the implicit mid-point rule, with <code class="docutils literal notranslate"><span class="pre">n_picard</span></code> Picard iterations on the marker positions: the
@@ -6011,12 +6016,17 @@ system for the mid-point potential <span class="math notranslate nohighlight">\(
 <code class="xref py py-func docutils literal notranslate"><span class="pre">dk_parallel_implicit()</span></code>),
 then</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\bar v_{\parallel,p} = v^n_{\parallel,p} - \frac{1}{\varepsilon_s} H_p \begin{pmatrix} \bar{\boldsymbol \phi}
+\[\begin{split}\bar v_{\parallel,p} &amp;= v^n_{\parallel,p} - \frac{1}{\varepsilon_s} H_p \begin{pmatrix} \bar{\boldsymbol \phi}
 \\ \mathbf b \end{pmatrix} - \frac{\Delta t}{2} \mu_p \mathbf c_p \cdot \hat\nabla \hat B(\bar{\boldsymbol
-\eta}_p)\,,\quad v^{n+1}_{\parallel,p} = 2 \bar v_{\parallel,p} - v^n_{\parallel,p}\,,\quad
-\boldsymbol \eta^{n+1}_p = \boldsymbol \eta^n_p + \Delta t\, \bar v_{\parallel,p} \mathbf c_p\,,\quad
-\boldsymbol \phi^{n+1} = 2 \bar{\boldsymbol \phi} - \boldsymbol \phi^n\,,\quad
-\mathbf a^{n+1} = \mathbf a^n + 2 \mathbf b\end{split}\]</div>
+\eta}_p)\,,
+\\
+v^{n+1}_{\parallel,p} &amp;= 2 \bar v_{\parallel,p} - v^n_{\parallel,p}\,,
+\\
+\boldsymbol \eta^{n+1}_p &amp;= \boldsymbol \eta^n_p + \Delta t\, \bar v_{\parallel,p} \mathbf c_p\,,
+\\
+\boldsymbol \phi^{n+1} &amp;= 2 \bar{\boldsymbol \phi} - \boldsymbol \phi^n\,,
+\\
+\mathbf a^{n+1} &amp;= \mathbf a^n + 2 \mathbf b\,,\end{split}\]</div>
 <p>(kernel <code class="xref py py-func docutils literal notranslate"><span class="pre">push_gc_parallel_implicit()</span></code>),
 and <span class="math notranslate nohighlight">\(\delta \mathbf B\)</span> from <span class="math notranslate nohighlight">\(\mathbf a^{n+1}\)</span>
 (<code class="xref py py-class docutils literal notranslate"><span class="pre">MagneticPerturbationProjection</span></code>). The energy <span class="math notranslate nohighlight">\(W\)</span> (with the full-f
