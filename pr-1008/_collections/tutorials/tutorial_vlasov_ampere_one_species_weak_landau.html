@@ -33,6 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/katex-math.css?v=05624691" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=af96bc2c" />
@@ -50,8 +52,6 @@
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_collections/tutorials/tutorial_vlasov_ampere_one_species_weak_landau';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -610,16 +610,15 @@
 <section id="Physical-Setup">
 <h3>Physical Setup<a class="headerlink" href="#Physical-Setup" title="Link to this heading">#</a></h3>
 <p>Landau damping is a collisionless plasma phenomenon where small-amplitude Langmuir waves are damped through resonant interaction with the particle distribution. In the weak damping regime, a sinusoidal electric field perturbation decays exponentially over time:</p>
-<div class="math notranslate nohighlight">
-\[E(t) \propto \exp(2\gamma t),\]</div>
-<p>where <span class="math notranslate nohighlight">\(\gamma = -0.1533\)</span> is the analytical damping rate (for specific initial conditions and plasma parameters).</p>
+<div class="math">
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>∝</mo><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>γ</mi><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">E(t) \propto \exp(2\gamma t),</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">exp</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.05556em;">γ</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span></span></div><p>where <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mo>−</mo><mn>0.1533</mn></mrow><annotation encoding="application/x-tex">\gamma = -0.1533</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.1533</span></span></span></span></span> is the analytical damping rate (for specific initial conditions and plasma parameters).</p>
 <p>We verify this damping by:</p>
 <ol class="arabic simple">
 <li><p>Initializing a Maxwellian distribution with a sinusoidal density perturbation</p></li>
 <li><p>Running a long kinetic simulation (t=0 to 15)</p></li>
 <li><p>Monitoring the electric field energy over time</p></li>
 <li><p>Extracting the damping rate via envelope fitting to wave peaks</p></li>
-<li><p>Comparing against the theoretical rate <span class="math notranslate nohighlight">\(\gamma = -0.1533\)</span></p></li>
+<li><p>Comparing against the theoretical rate <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mo>−</mo><mn>0.1533</mn></mrow><annotation encoding="application/x-tex">\gamma = -0.1533</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.1533</span></span></span></span></span></p></li>
 </ol>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
@@ -699,7 +698,7 @@
 </section>
 <section id="Domain-and-Numerical-Discretization">
 <h3>Domain and Numerical Discretization<a class="headerlink" href="#Domain-and-Numerical-Discretization" title="Link to this heading">#</a></h3>
-<p>Set up a 1D domain in real space (<span class="math notranslate nohighlight">\(x\)</span>-direction) with periodic boundary conditions. The domain size is chosen to contain one wavelength of the Langmuir oscillation.</p>
+<p>Set up a 1D domain in real space (<span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span>-direction) with periodic boundary conditions. The domain size is chosen to contain one wavelength of the Langmuir oscillation.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
@@ -770,7 +769,7 @@
 </section>
 <section id="Initial-Conditions:-Maxwellian-Distribution-with-Density-Perturbation">
 <h3>Initial Conditions: Maxwellian Distribution with Density Perturbation<a class="headerlink" href="#Initial-Conditions:-Maxwellian-Distribution-with-Density-Perturbation" title="Link to this heading">#</a></h3>
-<p>Initialize the particle distribution as a Maxwellian (thermal equilibrium) with a small sinusoidal density perturbation at wavenumber <span class="math notranslate nohighlight">\(k = 0.5\)</span>. This perturbation excites the Langmuir oscillation.</p>
+<p>Initialize the particle distribution as a Maxwellian (thermal equilibrium) with a small sinusoidal density perturbation at wavenumber <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">k = 0.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.5</span></span></span></span></span>. This perturbation excites the Langmuir oscillation.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
@@ -852,7 +851,7 @@
 </section>
 <section id="Damping-Rate-Analysis:-Peak-Envelope-Fitting">
 <h3>Damping Rate Analysis: Peak Envelope Fitting<a class="headerlink" href="#Damping-Rate-Analysis:-Peak-Envelope-Fitting" title="Link to this heading">#</a></h3>
-<p>Find local maxima in the log-energy curve and fit a linear trend to extract the exponential damping rate. The slope of the fitted line is <span class="math notranslate nohighlight">\(2\gamma\)</span>.</p>
+<p>Find local maxima in the log-energy curve and fit a linear trend to extract the exponential damping rate. The slope of the fitted line is <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>γ</mi></mrow><annotation encoding="application/x-tex">2\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.05556em;">γ</span></span></span></span></span>.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
@@ -874,7 +873,7 @@
 </section>
 <section id="Damping-Rate-Calculation">
 <h3>Damping Rate Calculation<a class="headerlink" href="#Damping-Rate-Calculation" title="Link to this heading">#</a></h3>
-<p>Perform a linear least-squares fit to the first five peak maxima to extract the damping rate. Compare the fitted rate against the theoretical value <span class="math notranslate nohighlight">\(\gamma = -0.1533\)</span>.</p>
+<p>Perform a linear least-squares fit to the first five peak maxima to extract the damping rate. Compare the fitted rate against the theoretical value <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mo>−</mo><mn>0.1533</mn></mrow><annotation encoding="application/x-tex">\gamma = -0.1533</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.1533</span></span></span></span></span>.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
